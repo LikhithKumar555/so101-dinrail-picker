@@ -2,8 +2,8 @@
 
 Vision-guided pick-and-place of DIN-rail terminal blocks in **three widths (5.2 / 8.2 / 12.2 mm)**
 with the low-cost **SO-101** arm (5 arm joints + gripper, Feetech STS3215 servos, LeRobot ecosystem).
-The project compares a **classic pipeline** (calibrated camera, my own kinematics and IK, MoveIt 2)
-with **imitation learning** (ACT).
+The project builds the **classic pipeline**: calibrated camera, learned block detector, my own
+kinematics and IK, MoveIt 2, and my own ros2_control driver. Imitation learning (ACT) is future work.
 
 The robot is built as a **hardware-realistic digital twin** on a laptop: every software layer is
 written so that it runs unchanged on a real arm, and the gap between ideal and realistic simulation is
@@ -34,6 +34,9 @@ measured. A real arm is an optional final phase. See [ROADMAP.md](ROADMAP.md).
 | STS3215 servo model (from the datasheet) | DC motor + 1:345 gearbox: k_t 0.785 N·m/A, R 3.04 Ω, dry + viscous friction, reflected rotor inertia, 12-bit encoder, internal P controller, I²R heating; reproduces the datasheet's stall torque, no-load speed and rated current; overheat protection switches torque off at 70 °C |
 | Virtual Feetech bus (pseudo-terminal, 1 Mbps wire timing, MuJoCo behind it) | Python client **502 Hz**, p99 5.8 ms · own **C++17 bus library** against it: **499 Hz, 0 timeouts**, p99 6.0 ms |
 | **Own ros2_control driver** (`so101_hardware`) on the virtual bus | **100 Hz**, 2 bus transactions per cycle (1.2 ms wire time) · trajectory tracking **0.66° rms** while moving (max 2.2°), ≤ 0.72° at rest (gravity sag) · **MoveIt 2 Plan & Execute over the serial protocol** · bus loss → driver stops in 50 ms, safety monitor stops motion independently · 43 C++ (gtest) / 64 Python tests in total |
+| Webcam model check: sim with the **measured** laptop-webcam model vs **real** laptop photos of the printed sheet | Dry run with the measured model: **49.2 %** graspable (sim) vs **51.5 %** real; with a guessed sensor the dry run gave 90.3 % (sim) |
+| **Gap study**, camera-driven pick-and-place, ideal vs realistic sim (detector, 120 blocks per setup) | Ideal **100 %** placed · realistic (webcam model + 1° joint zero error + calibrated camera pose) **41.7 %** · joint error alone 46.7 %, webcam model alone 100 % → **joint calibration dominates** (sim) |
+| **Kinematic calibration** (hand-eye calibration that also estimates the joint zero errors + rail taught as a user frame) | Realistic sim back to **100 %** placed (120/120), 0.63 mm median placement error across the rail; 100 % at 1°, 2° and 3° joint error, where nothing done gives 46.7 / 10.8 / 5.0 % (sim) |
 
 ## Project status
 
@@ -53,8 +56,12 @@ measured. A real arm is an optional final phase. See [ROADMAP.md](ROADMAP.md).
   - [x] 7v.2 Virtual serial port in real time, coupled to the MuJoCo arm
   - [x] 7v.3 C++17 Feetech bus library + command-line tool
   - [x] 7v.4 ros2_control hardware plugin, `hardware:=mock|feetech`, MoveIt on the virtual bus
-- [ ] **Realism layer + sim-to-real gap study:** camera noise and latency, calibration errors, ideal vs realistic sim
-- [ ] **Phase 5, Imitation learning:** ACT on sim demonstrations and on a public real SO-101 dataset, compared with the classic pipeline
+- [x] **Phase R, Realism layer + sim-to-real gap study**
+  - [x] R.1 Measured webcam model (tone curve, noise level function, noise correlation, blur), checked against real photos
+  - [x] R.1c Ablation: which part of the camera model costs what
+  - [x] R.2 Ideal vs realistic simulation of the camera-driven pick-and-place
+  - [x] R.3 Kinematic calibration (joint zero errors) + rail taught as a user frame
+- [ ] ~~Phase 5, Imitation learning (ACT)~~ moved to future work (see below)
 - [ ] **Phase 6, Release:** Docker, GitHub Actions CI, video
 - [ ] **Phase 8 (optional), Real SO-101 follower arm:** same driver with `hardware:=feetech`
 
@@ -242,6 +249,85 @@ ros2 launch so101_moveit_config demo.launch.py hardware:=feetech            # RO
 ros2 run so101_bringup go_to_pose.py park                                    # homing after power-up
 ```
 
+### 11. Realism layer and sim-to-real gap study: `camera_model.py`, `gap_study.py`, `kinematic_calibration.py`
+Question: which real-world error sources break the camera-driven pick-and-place, and by how much?
+Everything in this section is **simulation**, except the real laptop photos used to check the camera model.
+
+**R.1 Measured webcam model.** From bursts of 30 frames of a static scene (photon-transfer method):
+a tone curve per colour channel, a noise level function (noise variance vs brightness), the spatial
+and R/G/B noise correlation of the YUY2 stream, and the extra blur (0.60 px). Acceptance test, fixed
+before the run: the dry run of the printed sheet (section 9) with the measured model must come down from
+90.3 % to at most 71 % graspable. Result:
+
+| | Dry run, guessed sensor (sim) | Dry run, measured model (sim) | Real laptop photos (real) |
+|---|---|---|---|
+| Found | 90.3 % | 49.4 % | 54.8 % |
+| Graspable | 90.3 % | **49.2 %** | **51.5 %** |
+
+The measured model reproduces the real result and the detector's failure pattern.
+Decision record: `experiments/camera_model_decision.md`.
+
+**R.1c Which part costs what** (sim, same 30 views with and without each part, cluster bootstrap):
+leaving out the tone curve gains +21.4 points (CI +16.1..+26.7), the noise +18.1 (+13.9..+22.2), the blur
++5.0 (+1.9..+8.1). Noise hurts blue blocks most, the tone curve the dark blocks.
+
+![Camera model ablation](media/camera_ablation.png)
+
+**R.2 Ideal vs realistic sim.** The camera-driven pick-and-place (section 7) with error sources switched
+on one at a time. All setups are paired: same block placements, same error directions, same camera noise.
+40 episodes = 120 blocks per setup, YOLO detector, 95 % CIs from a cluster bootstrap over episodes:
+
+| Setup (all sim) | Placed | 95 % CI | Placement error across the rail (median) |
+|---|---|---|---|
+| Ideal (clean images, exact joints, exact camera pose) | 100 % | 100 - 100 | 0.54 mm |
+| + measured webcam model only | 100 % | 100 - 100 | 0.57 mm |
+| + hand-eye calibrated camera pose only | 100 % | 100 - 100 | 1.06 mm |
+| + 1° joint zero error only (imprecise homing) | 46.7 % | 34.2 - 59.2 | 2.82 mm |
+| **Realistic** (all three) | **41.7 %** | 30.0 - 53.3 | 3.07 mm |
+| **Realistic + R.3 calibration** | **100 %** | 100 - 100 | 0.63 mm |
+
+- **The joint zero error dominates.** Each joint's encoder zero is off by a random amount (std 1° per
+  joint, new for every episode, like a homing after every power-up). Most failures happen at placing:
+  the block lands a few millimetres off the slot.
+- **The camera effects cost nothing in this scene,** most likely because the detector was trained with
+  randomised noise and blur, and rendered blocks are not printed ink (the real-sheet losses in R.1 came
+  from the print). The tone curve mixes print, light and camera, so the
+  realistic setup was also run without it: 42.5 %, the same result.
+
+**R.3 Kinematic calibration.** The hand-eye calibration (section 6) assumes exact joint angles. Here it
+also estimates the zero errors δ of the joints: `X B_i = A(q_i + δ) Y`, solved by least squares on the
+reprojection error, with a robust loss (soft L1), bounds of ±10° and re-admission of views that fit the
+new model.
+- **Two errors cannot be seen.** A shoulder-pan error turns the whole arm about the vertical axis, and
+  the camera pose `X` absorbs it; a wrist-roll error turns the board, and the board offset `Y` absorbs
+  it. The Jacobian has two (near) zero singular values, one on each of these joints. So only the three
+  pitch joints are estimated.
+- **The rail is taught like a user frame.** The gripper is jogged onto the first and last slot, and the
+  robot stores where it *believes* it is, including the jaw angle. Camera, rail and arm then all live in
+  the robot's believed frame, and the pan and roll errors cancel.
+
+| Joint zero error, std per joint (all sim) | Nothing done | Hand-eye calibration + rail taught | + joint errors estimated |
+|---|---|---|---|
+| 0.5° | 90.0 % | – | – |
+| 1° | 46.7 % | 94.2 % | **100 %** |
+| 2° | 10.8 % | 67.5 % | **100 %** |
+| 3° | 5.0 % | 48.3 % | **100 %** |
+
+A rigid camera pose can absorb a pan error, but not errors in the lift, elbow and wrist joints: they
+change the *shape* of the arm, so the calibrated pose is right on average and several mm off elsewhere.
+
+![Gap study: error sources and the calibration](media/gap_study_detector.png)
+
+Run it: `python perception/scripts/run_gap_study.py --profiles all` (R.2) and
+`--profiles calibration` (R.3); results in `experiments/gap_study_detector/`. On an RTX 3050 Ti the
+7 calibration setups took 26 min.
+
+**Limitations:** the joint errors are pure zero offsets (no link-length, backlash or gravity-sag errors);
+the teaching error is assumed to be 0.2 mm; not modelled: block mass and friction, rail tolerances,
+camera latency, lighting changes, and the servo physics of section 10 inside the pick-and-place.
+In the calibrated setups, the perception error measured against the true frame (2.7–13.9 mm median) is
+not a detector error: it is the difference between the believed and the true frame, which the robot never needs.
+
 ---
 
 ## Engineering notes
@@ -291,6 +377,18 @@ shoulder first and only then moves to the pose, like a real robot unfolding.
 
 ---
 
+## Future work
+- **Real arm:** the SO-101 will be mounted on a TurtleBot 4 in a university project course; the URDF,
+  the `so101_hardware` driver and the launch files are meant to carry over unchanged
+  (`hardware:=feetech port:=/dev/ttyACM0`, the arm's own `zero_steps` and `direction`).
+- **Remaining error sources:** block mass and friction, rail tolerances, camera latency and lighting
+  changes, servo physics (section 10) inside the pick-and-place.
+- **Detector on real images:** retraining with the measured webcam model and wider colour randomisation
+  (laptop webcam 51.5 % graspable, real; printed blue blocks are the weakest).
+- **Imitation learning (ACT):** compare a learned policy with the classic pipeline, ideally on the real arm.
+
+---
+
 ## Repository layout
 ```
 sim/            MuJoCo models (SO-101 from MuJoCo Menagerie + DIN-rail scenes) and so101_sim package
@@ -298,14 +396,17 @@ sim/            MuJoCo models (SO-101 from MuJoCo Menagerie + DIN-rail scenes) a
     feetech/    STS3215 servo model, Feetech protocol + emulator, virtual serial bus, MuJoCo coupling, client
   scripts/      demos (IK, scene viewer, pick-and-place runs), IK benchmark, virtual bus, servo model report
   tests/        pytest: FK, Jacobian/IK, scene, pick-and-place, URDF<->MJCF consistency, servo model, protocol, bus
-perception/     so101_perception package: calibration, synthetic data, pose estimation, hand-eye
+perception/     so101_perception package: calibration, synthetic data, pose estimation, hand-eye,
+                camera model, gap study, kinematic calibration
   scripts/      checkerboard PDF, capture (Windows), calibration, dataset generation, YOLO train/eval,
                 real-camera sheet test (PDF, capture, phone photo preparation, evaluation, error analysis),
-                pose evaluation, hand-eye calibration, camera-driven pick-and-place
+                pose evaluation, hand-eye calibration, camera-driven pick-and-place,
+                webcam bursts + camera model, camera ablation, gap study
   calibration/  camera and hand-eye calibration results (YAML)
-  tests/        pytest: calibration, synthetic data, pose estimation, hand-eye
+  tests/        pytest: calibration, synthetic data, pose estimation, hand-eye, camera model,
+                gap study, kinematic calibration
 ros2_ws/src/    ROS 2 packages (description, bringup, interfaces, safety, moveit_config, feetech_bus, so101_hardware)
-experiments/    trial logs (CSV) and benchmark results (JSON)
+experiments/    trial logs (CSV), benchmark results (JSON), decision records and gap-study summaries (MD)
 media/          GIFs and images for this README
 ROADMAP.md      plan and status of all phases
 ```
@@ -316,7 +417,7 @@ Tested on Windows 11 + WSL2 (Ubuntu 24.04), Python 3.12, ROS 2 Jazzy, RTX 3050 T
 # Python side (simulation, perception)
 uv venv --python 3.12 .venv && source .venv/bin/activate
 uv pip install -r requirements-lock.txt && uv pip install -e .
-pytest -q                                                  # 64 tests
+pytest -q                                                  # 95 tests
 python sim/scripts/run_pick_place.py --viewer              # watch the scripted pick-and-place
 python perception/scripts/run_camera_pick_place.py --episodes 20   # camera-driven pipeline
 
@@ -347,7 +448,7 @@ python sim/scripts/ik_benchmark.py report                  # venv: comparison ta
 
 ## Tech stack
 Python, NumPy, SciPy, MuJoCo · ROS 2 Jazzy, ros2_control (own hardware plugin, pluginlib), MoveIt 2
-(OMPL, pick_ik), rclcpp (C++17), gtest · Feetech STS serial protocol, POSIX termios / pseudo-terminals · OpenCV · Ultralytics YOLO26-OBB, PyTorch · LeRobot (ACT, coming next) · WSL2
+(OMPL, pick_ik), rclcpp (C++17), gtest · Feetech STS serial protocol, POSIX termios / pseudo-terminals · OpenCV · Ultralytics YOLO26-OBB, PyTorch · WSL2
 
 ## Credits and licences
 - SO-101 URDF and meshes: [TheRobotStudio/SO-ARM100](https://github.com/TheRobotStudio/SO-ARM100) (Apache-2.0)

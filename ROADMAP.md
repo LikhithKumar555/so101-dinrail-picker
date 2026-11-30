@@ -5,9 +5,18 @@ Vision-guided SO-101 arm that picks DIN-rail terminal blocks of different widths
 
 **Strategy:** build a *hardware-realistic digital twin* entirely on the laptop (€0).
 Every software layer is written so that it runs unchanged on a real arm.
-Real hardware is an **optional final phase** (Phase 8), only if time and budget allow.
+Real hardware is not part of this repo for now (see decisions below).
 
-Pace: ~8 h/week. After every phase: README result row + short GIF/clip + commit.
+Pace: whenever there is time; the steps are done in order, one at a time. After every phase: README result row + commit.
+
+**Decisions (30 Nov 2026):**
+1. Phase R ends with R.3 and the ideal-vs-realistic table; the remaining error sources become future work.
+2. Phase 5 (ACT) moves to future work: slow and uncertain on a 4 GB GPU, and imitation learning with
+   LeRobot is already covered by another project of mine.
+3. Phase 6 (release) comes next: CI, Docker, video, final README, then tag **v1.0**.
+4. No real arm purchase for now. An SO-101 gets mounted on a TurtleBot 4 in a university project course;
+   the URDF, the ros2_control driver and the launch files stay clean and reusable for that.
+   No mobile-base features in this repo.
 
 ---
 
@@ -27,12 +36,12 @@ Pace: ~8 h/week. After every phase: README result row + short GIF/clip + commit.
 | 4.5b | MoveIt 2 (pick_ik) + benchmark vs own IK — own 157/157, 0.07 mm; pick_ik 154/157, 0.56 mm | ✅ Done | – |
 | 4.2b | Real-camera test with printed 1:1 sheet — phone 84.9 % graspable, 0.75 mm; laptop 51.5 % | ✅ Done | – |
 | 7v | Virtual hardware: servo model, Feetech emulator, C++ ros2_control driver — 100 Hz, 0.66° rms tracking, MoveIt on the virtual bus | ✅ Done (28 Nov, ahead of plan) | – |
-| R | Realism layer + sim-to-real gap study | ⬜ | 4 – 17 Jan |
-| 5 | ACT imitation learning (sim demos + real public SO-101 data) | ⬜ | 18 Jan – 7 Feb |
-| 6 | Release: Docker, GitHub Actions CI, video, final README | ⬜ | 8 – 21 Feb |
-| 8 | *Optional:* real SO-101 follower arm | ⬜ optional | from March, if possible |
+| R | Realism layer + gap study — webcam model checked against real photos (sim 49.2 % vs real 51.5 %); joint zero error dominates (realistic sim 41.7 %); kinematic calibration + taught rail → 100 % (sim) | ✅ Done (30 Nov, ahead of plan) | – |
+| 6 | Release: GitHub Actions CI, Docker one-command demo, video, final README → tag v1.0 | ⬜ next | – |
+| 5 | ACT imitation learning | Future work (decision 2) | – |
+| 8 | Real SO-101 follower arm | Not planned for now (decision 4) | – |
 
-Applications can start in **January** with the results from 4.x and 7v.
+Applications can use the results from 4.x, 7v and R now.
 
 ---
 
@@ -90,23 +99,47 @@ ros2_control lifecycle and read → update → write; why a P-controlled geared 
 position error (e = τ_load / K_p); why setup may retry but the loop may not; what an emulator cannot prove
 (real USB latency, compliance and backlash of real links, real friction).
 
-## R — Realism layer + sim-to-real gap study
+## R — Realism layer + sim-to-real gap study ✅
 
-1. Camera: real webcam intrinsics/distortion, noise, motion blur, 30–100 ms latency, lighting changes.
-2. Calibration errors: joint offset (homing) errors, hand-eye errors.
-3. Object variation: block mass and friction randomization; alignment tolerance for rail mounting.
-4. Run the same tasks in **ideal** vs **realistic** sim.
+1. **R.1 Webcam model** (`measure_camera_model.py`): bursts of 30 frames → tone curve per channel, noise
+   level function, YUY2 noise correlation, blur. Acceptance test fixed before the run: dry run of the sheet
+   ≤ 71 % graspable. Result: **49.2 %** (sim) vs **51.5 %** real → passed (`experiments/camera_model_decision.md`).
+2. **R.1c Ablation** (`analyze_camera_ablation.py`): gain if left out: tone +21.4, noise +18.1, blur +5.0
+   points (sim); tone × noise interaction not significant.
+3. **R.2 Gap study** (`run_gap_study.py`): camera model, 1° joint zero error, hand-eye pose; paired setups,
+   40 episodes = 120 blocks each, detector.
+4. **R.3 Kinematic calibration** (`kinematic_calibration.py`): hand-eye calibration that also estimates the
+   pitch-joint zero errors (pan and roll are not observable: X and Y absorb them) + rail taught as a user frame.
 
-| Test | Ideal sim | Realistic sim |
-|---|---|---|
-| Scripted pick & place success | 60/60 | ? |
-| Placement error (mm) | ? | ? |
-| ACT trained in ideal sim | ? | ? |
-| ACT trained with randomization | ? | ? |
+**Result (all sim, detector, 120 blocks per row):**
 
-**Be able to explain:** which error source hurts most and why; domain randomization vs system identification.
+| Test | Ideal sim | Realistic sim | Realistic sim + R.3 calibration |
+|---|---|---|---|
+| Scripted camera-driven pick & place, placed | 100 % | 41.7 % (CI 30.0–53.3) | 100 % |
+| Placement error across the rail (median) | 0.54 mm | 3.07 mm | 0.63 mm |
 
-## 5 — ACT imitation learning
+| Joint zero error per joint (sim) | Nothing done | Hand-eye + rail taught | + joint errors estimated |
+|---|---|---|---|
+| 0.5° | 90.0 % | – | – |
+| 1° | 46.7 % | 94.2 % | 100 % |
+| 2° | 10.8 % | 67.5 % | 100 % |
+| 3° | 5.0 % | 48.3 % | 100 % |
+
+Expectations written before the R.3 run: joint errors estimated ≥ 90 % at 1–3° (met), realistic + calibration
+≥ 90 % (met), hand-eye + rail taught about 90 / 80 / 70 % (met at 1°, missed at 2° and 3°). The miss came
+from setting the expectation on an 8-episode preview: the same two setups with the perfect detector over
+40 episodes gave 57.5 % and 45.0 % (sim, `--perception oracle`), so the detector is not the cause.
+
+**Not done → future work:** block mass and friction, rail tolerance, camera latency and lighting changes,
+servo physics inside pick and place; the two ACT rows of the original table (Phase 5).
+
+**Be able to explain:** which error source hurts most and why (joint zero error, it changes the arm's shape);
+why pan and roll errors cannot be estimated from the images and why that does not matter with a taught rail;
+system identification (measured webcam model) vs domain randomisation (detector training).
+
+## 5 — ACT imitation learning (future work, decision 2)
+
+Kept as the plan for later, ideally on a real arm.
 
 1. Demos in the realistic sim: keyboard teleop through own IK + scripted demos with noise; LeRobot dataset format.
 2. Train ACT on the RTX 3050 4 GB (small batch, mixed precision).
@@ -117,16 +150,24 @@ position error (e = τ_load / K_p); why setup may retry but the loop may not; wh
 
 **Be able to explain:** action chunking and compounding error; behaviour cloning vs classical planning; demo quality vs quantity.
 
-## 6 — Release
+## 6 — Release → v1.0
 
-1. Dockerfile: ROS 2 Jazzy + MuJoCo + Python env; one command runs the demo.
-2. GitHub Actions: pytest, colcon build + test, driver-vs-emulator test on every push.
-3. 60–90 s video: scene → detection → pick & place → MoveIt → ACT → gap table.
-4. Final README: results, architecture diagram, limitations, "ready for hardware" section.
+Steps in this order:
+1. GitHub Actions CI green: colcon build, gtest, pytest, plus a short headless sim smoke
+   test if it fits in CI time; badge in the README.
+2. Dockerfile with a one-command demo (headless MuJoCo, `MUJOCO_GL=egl` or `osmesa`).
+3. 60–90 s video: the problem → the camera seeing the blocks → the arm picking 3–4 blocks
+   → gap-study numbers → repo link.
+4. Final README: one-sentence pitch + GIF, results table (every number labelled sim or real),
+   architecture diagram (Mermaid), how to run (under 5 lines), limitations, future work.
+
+**Definition of done:** a fresh clone runs the demo with one Docker command; CI is green; the README matches item 4.
 
 ---
 
-## 8 — Optional: real SO-101 follower arm (only if time and budget allow)
+## 8 — Real SO-101 follower arm (not planned for now, decision 4)
+
+The arm will be used on a TurtleBot 4 in a university course instead. The notes below stay for reference.
 
 Everything above transfers directly: the same `hardware:=feetech` driver, only with `port:=/dev/ttyACM0`,
 `timeout_ms:=5` and the arm's own joint calibration (`zero_steps`, `direction` per joint).
@@ -157,4 +198,5 @@ Everything above transfers directly: the same `hardware:=feetech` driver, only w
 
 - All code written by me with help; no code, data or models from university projects (FlowDPG, RoboCup, Real2Sim).
 - Every result is measured and reported with numbers; limitations stated honestly.
-- Commit after every step; README row + clip after every phase.
+- Commit after every step; README row after every phase.
+- No new features or phases before v1.0; ideas go to future work.
