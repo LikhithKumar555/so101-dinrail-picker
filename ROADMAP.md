@@ -128,7 +128,7 @@ position error (e = τ_load / K_p); why setup may retry but the loop may not; wh
 Expectations written before the R.3 run: joint errors estimated ≥ 90 % at 1–3° (met), realistic + calibration
 ≥ 90 % (met), hand-eye + rail taught about 90 / 80 / 70 % (met at 1°, missed at 2° and 3°). The miss came
 from setting the expectation on an 8-episode preview: the same two setups with the perfect detector over
-40 episodes gave 57.5 % and 45.0 % (sim, `--perception oracle`), so the detector is not the cause.
+40 episodes gave 57.5 % and 42.5 % (sim, `--perception oracle`, `experiments/gap_study_oracle/`), so the detector is not the cause.
 
 **Not done → future work:** block mass and friction, rail tolerance, camera latency and lighting changes,
 servo physics inside pick and place; the two ACT rows of the original table (Phase 5).

@@ -1,0 +1,121 @@
+profile,episode,block,offset_norm_deg,residual_pitch_deg,perception_err_xy_mm,perception_err_yaw_deg,success,stage,message,place_err_across_mm,place_err_along_mm,place_err_yaw_deg,perception_mode
+joints_3deg_teach,0,block_w5,4.632,3.8474,7.066,1.119,1,placed,placed,0.06,2.001,0.306,oracle
+joints_3deg_teach,0,block_w8,4.632,3.8474,8.105,1.124,1,placed,placed,-1.589,-0.842,0.309,oracle
+joints_3deg_teach,0,block_w12,4.632,3.8474,9.314,1.118,1,placed,placed,-1.739,0.553,0.121,oracle
+joints_3deg_teach,1,block_w5,3.072,2.1483,2.33,0.576,1,placed,placed,1.991,-0.567,0.035,oracle
+joints_3deg_teach,1,block_w8,3.072,2.1483,1.758,0.576,1,placed,placed,1.508,0.604,0.364,oracle
+joints_3deg_teach,1,block_w12,3.072,2.1483,1.189,0.576,1,placed,placed,1.358,2.428,0.256,oracle
+joints_3deg_teach,2,block_w5,5.347,4.5121,8.618,2.655,1,placed,placed,-0.258,-2.722,0.645,oracle
+joints_3deg_teach,2,block_w8,5.347,4.5121,10.134,2.656,1,placed,placed,-0.246,0.892,0.262,oracle
+joints_3deg_teach,2,block_w12,5.347,4.5121,11.832,2.654,1,placed,placed,0.026,0.876,0.489,oracle
+joints_3deg_teach,3,block_w5,6.82,2.1011,17.387,6.62,1,placed,placed,1.367,1.166,0.004,oracle
+joints_3deg_teach,3,block_w8,6.82,2.1011,23.31,6.619,1,placed,placed,0.383,0.016,0.281,oracle
+joints_3deg_teach,3,block_w12,6.82,2.1011,28.015,6.618,1,placed,placed,0.085,-2.374,0.339,oracle
+joints_3deg_teach,4,block_w5,7.667,1.7058,14.966,2.622,1,placed,placed,-1.627,-1.581,0.383,oracle
+joints_3deg_teach,4,block_w8,7.667,1.7058,17.917,2.614,1,placed,placed,-1.56,-2.478,0.383,oracle
+joints_3deg_teach,4,block_w12,7.667,1.7058,20.256,2.621,1,placed,placed,-2.317,-2.086,0.088,oracle
+joints_3deg_teach,5,block_w5,3.166,1.6907,12.685,0.319,0,place,block not within tolerance,3.751,1.709,0.247,oracle
+joints_3deg_teach,5,block_w8,3.166,1.6907,13.019,0.33,0,place,block not within tolerance,3.784,0.676,0.188,oracle
+joints_3deg_teach,5,block_w12,3.166,1.6907,13.285,0.326,0,place,block not within tolerance,5.014,1.947,0.022,oracle
+joints_3deg_teach,6,block_w5,4.051,2.8217,10.738,3.18,1,placed,placed,1.338,2.317,1.022,oracle
+joints_3deg_teach,6,block_w8,4.051,2.8217,8.447,3.178,0,grasp,block not within tolerance,-62.344,207.775,4.875,oracle
+joints_3deg_teach,6,block_w12,4.051,2.8217,7.631,3.167,0,place,block not within tolerance,5.603,2.503,0.709,oracle
+joints_3deg_teach,7,block_w5,5.092,3.9475,29.124,0.282,0,place,block not within tolerance,-68.866,210.707,5.805,oracle
+joints_3deg_teach,7,block_w8,5.092,3.9475,29.427,0.31,0,place,block not within tolerance,-60.778,172.696,9.636,oracle
+joints_3deg_teach,7,block_w12,5.092,3.9475,29.729,0.25,0,grasp,block not within tolerance,-59.118,211.924,0.254,oracle
+joints_3deg_teach,8,block_w5,8.455,7.1871,33.595,3.498,0,place,block not within tolerance,-4.916,0.997,0.001,oracle
+joints_3deg_teach,8,block_w8,8.455,7.1871,29.848,3.715,0,place,block not within tolerance,-51.861,225.489,4.633,oracle
+joints_3deg_teach,8,block_w12,8.455,7.1871,27.303,3.565,0,place,block not within tolerance,-61.111,243.013,1.253,oracle
+joints_3deg_teach,9,block_w5,8.806,6.3823,8.349,3.464,1,placed,placed,-0.71,0.348,0.359,oracle
+joints_3deg_teach,9,block_w8,8.806,6.3823,9.151,3.479,1,placed,placed,-1.422,-1.314,0.572,oracle
+joints_3deg_teach,9,block_w12,8.806,6.3823,11.012,3.463,1,placed,placed,-1.306,-1.609,0.018,oracle
+joints_3deg_teach,10,block_w5,5.024,3.5771,18.041,1.953,0,place,block not within tolerance,-76.742,231.751,9.421,oracle
+joints_3deg_teach,10,block_w8,5.024,3.5771,15.848,1.947,0,place,block not within tolerance,-51.449,230.665,2.484,oracle
+joints_3deg_teach,10,block_w12,5.024,3.5771,13.983,1.923,0,place,block not within tolerance,-64.272,197.467,5.107,oracle
+joints_3deg_teach,11,block_w5,6.79,4.726,19.471,4.501,0,place,block not within tolerance,8.051,0.972,0.156,oracle
+joints_3deg_teach,11,block_w8,6.79,4.726,22.663,4.502,0,place,block not within tolerance,8.465,1.225,1.122,oracle
+joints_3deg_teach,11,block_w12,6.79,4.726,28.349,4.504,0,place,block not within tolerance,6.465,-0.787,0.467,oracle
+joints_3deg_teach,12,block_w5,7.97,7.4948,11.294,1.701,0,place,block not within tolerance,-3.234,2.961,0.414,oracle
+joints_3deg_teach,12,block_w8,7.97,7.4948,9.8,1.701,0,grasp,block not within tolerance,-54.903,199.823,3.367,oracle
+joints_3deg_teach,12,block_w12,7.97,7.4948,8.248,1.702,0,grasp,block not within tolerance,-59.398,211.98,9.495,oracle
+joints_3deg_teach,13,block_w5,5.291,4.5076,5.309,2.171,1,placed,placed,1.766,-1.441,0.682,oracle
+joints_3deg_teach,13,block_w8,5.291,4.5076,5.907,2.172,1,placed,placed,1.349,0.873,0.383,oracle
+joints_3deg_teach,13,block_w12,5.291,4.5076,7.316,2.171,1,placed,placed,1.635,0.963,0.191,oracle
+joints_3deg_teach,14,block_w5,4.371,1.592,3.486,1.382,1,placed,placed,-0.381,-1.748,0.44,oracle
+joints_3deg_teach,14,block_w8,4.371,1.592,3.915,1.383,1,placed,placed,0.966,-0.526,0.831,oracle
+joints_3deg_teach,14,block_w12,4.371,1.592,4.532,1.383,1,placed,placed,1.476,-1.872,0.123,oracle
+joints_3deg_teach,15,block_w5,4.574,3.6563,16.321,0.73,1,placed,placed,-2.479,0.789,0.254,oracle
+joints_3deg_teach,15,block_w8,4.574,3.6563,16.915,0.756,0,place,block not within tolerance,-5.607,-0.804,0.132,oracle
+joints_3deg_teach,15,block_w12,4.574,3.6563,17.829,0.748,0,place,block not within tolerance,-5.381,-0.74,0.353,oracle
+joints_3deg_teach,16,block_w5,4.351,3.5817,18.026,4.634,0,place,block not within tolerance,-64.012,209.701,2.651,oracle
+joints_3deg_teach,16,block_w8,4.351,3.5817,13.338,4.642,0,place,block not within tolerance,-58.092,230.268,0.871,oracle
+joints_3deg_teach,16,block_w12,4.351,3.5817,8.436,4.653,0,place,block not within tolerance,-52.185,252.297,2.799,oracle
+joints_3deg_teach,17,block_w5,4.241,1.1017,4.41,1.81,1,placed,placed,1.213,-0.722,0.256,oracle
+joints_3deg_teach,17,block_w8,4.241,1.1017,3.744,1.811,1,placed,placed,1.851,0.023,0.66,oracle
+joints_3deg_teach,17,block_w12,4.241,1.1017,3.979,1.811,1,placed,placed,1.785,1.583,0.5,oracle
+joints_3deg_teach,18,block_w5,6.201,5.0866,13.885,2.084,0,place,block not within tolerance,-6.977,-37.382,2.783,oracle
+joints_3deg_teach,18,block_w8,6.201,5.0866,16.025,2.074,0,place,block not within tolerance,-54.407,172.353,2.935,oracle
+joints_3deg_teach,18,block_w12,6.201,5.0866,18.0,2.064,0,place,block not within tolerance,-64.035,252.922,0.322,oracle
+joints_3deg_teach,19,block_w5,10.588,7.6301,18.291,3.594,1,placed,placed,-1.326,1.429,0.235,oracle
+joints_3deg_teach,19,block_w8,10.588,7.6301,21.539,3.594,0,grasp,block not within tolerance,-53.238,192.284,3.704,oracle
+joints_3deg_teach,19,block_w12,10.588,7.6301,24.206,3.594,0,place,block not within tolerance,-65.147,233.199,10.48,oracle
+joints_3deg_teach,20,block_w5,4.178,3.3489,11.16,3.069,0,place,block not within tolerance,4.342,-0.684,0.584,oracle
+joints_3deg_teach,20,block_w8,4.178,3.3489,8.503,3.066,0,grasp,block not within tolerance,-52.391,187.932,2.067,oracle
+joints_3deg_teach,20,block_w12,4.178,3.3489,5.419,3.063,0,place,block not within tolerance,4.027,1.202,0.086,oracle
+joints_3deg_teach,21,block_w5,7.484,2.243,26.283,6.002,1,placed,placed,0.128,-0.5,0.252,oracle
+joints_3deg_teach,21,block_w8,7.484,2.243,31.2,6.003,1,placed,placed,-0.843,-0.335,0.686,oracle
+joints_3deg_teach,21,block_w12,7.484,2.243,37.967,6.022,1,placed,placed,-2.794,-1.675,0.22,oracle
+joints_3deg_teach,22,block_w5,6.978,6.9676,30.355,0.482,0,place,block not within tolerance,-70.492,212.425,4.462,oracle
+joints_3deg_teach,22,block_w8,6.978,6.9676,30.037,0.458,0,place,block not within tolerance,-58.598,226.463,0.645,oracle
+joints_3deg_teach,22,block_w12,6.978,6.9676,29.594,0.554,0,grasp,block not within tolerance,-54.187,217.664,7.053,oracle
+joints_3deg_teach,23,block_w5,7.045,4.5304,21.521,6.635,0,place,block not within tolerance,-67.402,217.13,8.191,oracle
+joints_3deg_teach,23,block_w8,7.045,4.5304,15.08,6.545,0,place,block not within tolerance,-55.517,228.491,4.276,oracle
+joints_3deg_teach,23,block_w12,7.045,4.5304,9.544,6.607,0,place,block not within tolerance,-70.81,247.285,4.428,oracle
+joints_3deg_teach,24,block_w5,6.666,6.2174,27.366,1.906,0,place,block not within tolerance,-48.457,176.397,4.021,oracle
+joints_3deg_teach,24,block_w8,6.666,6.2174,29.674,1.884,0,place,block not within tolerance,-38.108,196.954,6.925,oracle
+joints_3deg_teach,24,block_w12,6.666,6.2174,31.757,1.926,0,place,block not within tolerance,-53.343,250.135,14.336,oracle
+joints_3deg_teach,25,block_w5,8.084,6.4772,21.182,6.807,0,place,block not within tolerance,-52.144,208.466,0.793,oracle
+joints_3deg_teach,25,block_w8,8.084,6.4772,13.648,6.845,0,grasp,block not within tolerance,-66.418,221.108,2.319,oracle
+joints_3deg_teach,25,block_w12,8.084,6.4772,10.282,6.845,0,place,block not within tolerance,-58.263,242.461,2.386,oracle
+joints_3deg_teach,26,block_w5,6.438,5.4995,10.964,3.345,1,placed,placed,-0.327,2.033,0.322,oracle
+joints_3deg_teach,26,block_w8,6.438,5.4995,13.688,3.341,1,placed,placed,-0.77,-0.899,0.307,oracle
+joints_3deg_teach,26,block_w12,6.438,5.4995,16.556,3.338,1,placed,placed,-0.18,-3.349,0.318,oracle
+joints_3deg_teach,27,block_w5,6.05,5.4004,30.282,3.996,0,place,block not within tolerance,-68.783,152.293,1.301,oracle
+joints_3deg_teach,27,block_w8,6.05,5.4004,25.797,3.941,0,place,block not within tolerance,-64.722,179.012,9.835,oracle
+joints_3deg_teach,27,block_w12,6.05,5.4004,22.998,4.058,0,place,block not within tolerance,-66.829,183.326,8.151,oracle
+joints_3deg_teach,28,block_w5,4.68,3.1989,16.745,2.445,1,placed,placed,1.085,0.315,0.027,oracle
+joints_3deg_teach,28,block_w8,4.68,3.1989,18.999,2.444,0,place,block not within tolerance,3.464,1.832,0.146,oracle
+joints_3deg_teach,28,block_w12,4.68,3.1989,21.291,2.445,1,placed,placed,2.709,1.28,0.09,oracle
+joints_3deg_teach,29,block_w5,8.204,7.2073,54.754,1.339,0,grasp,block not within tolerance,-53.264,186.459,9.016,oracle
+joints_3deg_teach,29,block_w8,8.204,7.2073,56.509,1.037,0,grasp,block not within tolerance,-65.28,223.397,3.723,oracle
+joints_3deg_teach,29,block_w12,8.204,7.2073,51.868,0.977,0,grasp,block not within tolerance,-59.269,214.765,6.409,oracle
+joints_3deg_teach,30,block_w5,3.929,2.8268,15.413,4.185,0,place,block not within tolerance,-78.466,100.36,87.872,oracle
+joints_3deg_teach,30,block_w8,3.929,2.8268,10.471,4.178,0,place,block not within tolerance,-55.155,232.542,9.59,oracle
+joints_3deg_teach,30,block_w12,3.929,2.8268,7.508,4.14,0,grasp,block not within tolerance,-59.126,241.42,9.536,oracle
+joints_3deg_teach,31,block_w5,6.876,3.5956,9.867,1.973,1,placed,placed,0.284,-0.608,0.091,oracle
+joints_3deg_teach,31,block_w8,6.876,3.5956,8.313,1.973,1,placed,placed,0.813,0.868,0.146,oracle
+joints_3deg_teach,31,block_w12,6.876,3.5956,6.191,1.972,1,placed,placed,0.605,0.454,0.166,oracle
+joints_3deg_teach,32,block_w5,4.405,3.0852,13.144,2.706,1,placed,placed,1.464,-0.405,0.261,oracle
+joints_3deg_teach,32,block_w8,4.405,3.0852,15.852,2.723,1,placed,placed,-1.894,-1.382,0.363,oracle
+joints_3deg_teach,32,block_w12,4.405,3.0852,17.916,2.713,0,place,block not within tolerance,-68.885,232.605,0.182,oracle
+joints_3deg_teach,33,block_w5,4.442,4.2426,28.424,1.162,0,place,block not within tolerance,-56.406,211.996,12.32,oracle
+joints_3deg_teach,33,block_w8,4.442,4.2426,27.323,1.167,0,place,block not within tolerance,-59.977,223.573,7.156,oracle
+joints_3deg_teach,33,block_w12,4.442,4.2426,26.234,1.238,0,grasp,block not within tolerance,-54.956,213.975,0.761,oracle
+joints_3deg_teach,34,block_w5,4.281,4.1156,10.582,0.138,1,placed,placed,1.476,1.687,0.388,oracle
+joints_3deg_teach,34,block_w8,4.281,4.1156,10.411,0.138,0,place,block not within tolerance,4.537,1.373,0.857,oracle
+joints_3deg_teach,34,block_w12,4.281,4.1156,10.297,0.133,0,place,block not within tolerance,3.569,1.876,0.194,oracle
+joints_3deg_teach,35,block_w5,7.792,6.9452,23.642,2.481,1,placed,placed,2.22,-0.857,0.747,oracle
+joints_3deg_teach,35,block_w8,7.792,6.9452,26.376,2.499,0,place,block not within tolerance,-4.113,-3.887,0.118,oracle
+joints_3deg_teach,35,block_w12,7.792,6.9452,28.812,2.482,0,grasp,block not within tolerance,-51.783,216.224,1.404,oracle
+joints_3deg_teach,36,block_w5,9.274,8.7944,31.772,4.784,0,place,block not within tolerance,-24.02,2.527,0.738,oracle
+joints_3deg_teach,36,block_w8,9.274,8.7944,35.773,4.808,0,place,block not within tolerance,-26.062,-2.27,5.467,oracle
+joints_3deg_teach,36,block_w12,9.274,8.7944,41.476,4.75,0,place,block not within tolerance,-25.923,-2.106,2.066,oracle
+joints_3deg_teach,37,block_w5,5.255,4.1331,5.657,1.324,1,placed,placed,-0.92,1.53,0.141,oracle
+joints_3deg_teach,37,block_w8,5.255,4.1331,6.876,1.323,1,placed,placed,-0.37,0.122,0.436,oracle
+joints_3deg_teach,37,block_w12,5.255,4.1331,8.262,1.324,1,placed,placed,-0.566,1.85,0.043,oracle
+joints_3deg_teach,38,block_w5,7.941,5.8569,11.317,4.246,0,place,block not within tolerance,2.546,-30.781,0.16,oracle
+joints_3deg_teach,38,block_w8,7.941,5.8569,10.354,4.26,0,grasp,block not within tolerance,-61.488,208.406,5.505,oracle
+joints_3deg_teach,38,block_w12,7.941,5.8569,12.134,4.274,0,place,block not within tolerance,-54.742,243.881,3.416,oracle
+joints_3deg_teach,39,block_w5,3.886,2.2959,10.474,1.903,1,placed,placed,2.784,0.111,0.21,oracle
+joints_3deg_teach,39,block_w8,3.886,2.2959,12.158,1.904,1,placed,placed,2.252,-0.589,0.171,oracle
+joints_3deg_teach,39,block_w12,3.886,2.2959,13.822,1.904,1,placed,placed,2.379,-1.177,0.184,oracle
