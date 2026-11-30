@@ -21,6 +21,7 @@ import cv2
 import numpy as np
 
 from so101_perception.calibration import load_camera_info_yaml
+from so101_perception.camera_model import CameraModel
 from so101_perception.pose_estimation import BlockLocalizer, Camera
 from so101_perception.print_sheet import (BOARD_ORIGIN_MM, LAYOUT, WIDTHS_MM, block_corners_mm, board_px_per_mm,
                                           look_at_sheet, page_to_board, quiet_zone_rect_mm,
@@ -60,8 +61,12 @@ def images_real(folder: Path):
         yield p.name, cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
 
 
-def images_synthetic(n: int, K, dist, size, imgsz: int, seed: int):
-    """Random but realistic views of the sheet: scale near the training scale, tilted, rolled."""
+def images_synthetic(n: int, K, dist, size, imgsz: int, seed: int, model: CameraModel | None = None):
+    """Random but realistic views of the sheet: scale near the training scale, tilted, rolled.
+
+    Without a camera model the sensor is guessed (noise 1-4 DN, blur 0.4-1.0 px, as in 4.2b).
+    With a measured model (R.1) the clean render goes through it instead: colour response,
+    blur, noise curve and noise correlation of the real camera."""
     rng = np.random.default_rng(seed)
     sheet = rasterize_sheet(8.0)
     for k in range(n):
@@ -70,13 +75,19 @@ def images_synthetic(n: int, K, dist, size, imgsz: int, seed: int):
         # small roll only: at the training scale the whole A4 sheet just fits into the image
         T = look_at_sheet(distance, rng.uniform(-15, 15), rng.uniform(-15, 15), rng.uniform(-8, 8),
                           target_mm=(148.5 + rng.uniform(-5, 5), 105 + rng.uniform(-5, 5)))
-        img = render_sheet_view(*sheet, K, dist, T, size, noise=rng.uniform(1, 4),
-                                blur=rng.uniform(0.4, 1.0), rng=rng)
+        if model is None:
+            img = render_sheet_view(*sheet, K, dist, T, size, noise=rng.uniform(1, 4),
+                                    blur=rng.uniform(0.4, 1.0), rng=rng)
+        else:
+            img = render_sheet_view(*sheet, K, dist, T, size, noise=0, blur=0)
         # lighting: gain, offset and a smooth brightness gradient across the image
         h, w = img.shape[:2]
         gx, gy = np.meshgrid(np.linspace(-1, 1, w), np.linspace(-1, 1, h))
         light = rng.uniform(0.75, 1.15) * (1 + 0.15 * (rng.uniform(-1, 1) * gx + rng.uniform(-1, 1) * gy))
-        img = np.clip(img * light[..., None] + rng.uniform(-10, 10), 0, 255).astype(np.uint8)
+        if model is None:
+            img = np.clip(img * light[..., None] + rng.uniform(-10, 10), 0, 255).astype(np.uint8)
+        else:   # the light changes what reaches the camera; the camera model comes after it
+            img = model.apply(np.clip(img * light[..., None], 0, 255), rng)
         yield f"synthetic_{k:03d}", img
 
 
@@ -110,7 +121,10 @@ def draw_overlay(img_rgb, cam: Camera, poses, matches, rejected=()) -> np.ndarra
 def main(a):
     K, dist, size = load_camera_info_yaml(ROOT / a.calib)
     if a.dry_run:
-        source = images_synthetic(a.dry_run, K, dist, size, a.imgsz, a.seed)
+        model = CameraModel.load(ROOT / a.camera_model) if a.camera_model else None
+        if model is not None:
+            print(f"dry run with the measured camera model '{model.name}' ({a.camera_model})")
+        source = images_synthetic(a.dry_run, K, dist, size, a.imgsz, a.seed, model)
         csv_path = ROOT / (a.csv or "experiments/sheet_test_dryrun.csv")
         overlay_path = ROOT / (a.overlay or "outputs/sheet_test_dryrun_example.png")
     else:
@@ -234,6 +248,9 @@ if __name__ == "__main__":
     p.add_argument("--dry-run", type=int, default=0, metavar="N",
                    help="use N synthetic photos of the sheet instead of real ones")
     p.add_argument("--calib", default="perception/calibration/laptop_webcam.yaml")
+    p.add_argument("--camera-model", default=None, metavar="YAML",
+                   help="dry run: use a measured camera model (measure_camera_model.py) instead of "
+                        "the guessed noise and blur")
     p.add_argument("--weights", default="outputs/yolo/blocks_obb/weights/best.pt")
     p.add_argument("--imgsz", type=int, default=960)
     p.add_argument("--conf", type=float, default=0.5)
