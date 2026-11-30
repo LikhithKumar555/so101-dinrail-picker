@@ -128,7 +128,7 @@ position error (e = τ_load / K_p); why setup may retry but the loop may not; wh
 Expectations written before the R.3 run: joint errors estimated ≥ 90 % at 1–3° (met), realistic + calibration
 ≥ 90 % (met), hand-eye + rail taught about 90 / 80 / 70 % (met at 1°, missed at 2° and 3°). The miss came
 from setting the expectation on an 8-episode preview: the same two setups with the perfect detector over
-40 episodes gave 57.5 % and 42.5 % (sim, `--perception oracle`, `experiments/gap_study_oracle/`), so the detector is not the cause.
+40 episodes gave 57.5 % and 45.0 % (sim, `--perception oracle`), so the detector is not the cause.
 
 **Not done → future work:** block mass and friction, rail tolerance, camera latency and lighting changes,
 servo physics inside pick and place; the two ACT rows of the original table (Phase 5).
@@ -156,10 +156,11 @@ Steps in this order:
 1. ✅ GitHub Actions CI green: colcon build, gtest, pytest, plus a short headless sim smoke
    test if it fits in CI time; badge in the README.
 2. ✅ Dockerfile with a one-command demo (headless MuJoCo, `MUJOCO_GL=egl` or `osmesa`).
-3. 60–90 s video: the problem → the camera seeing the blocks → the arm picking 3–4 blocks
-   → gap-study numbers → repo link.
-4. Final README: one-sentence pitch + GIF, results table (every number labelled sim or real),
+3. ✅ README GIF from a screen recording of the MuJoCo viewer (the video was dropped on 1 Dec;
+   the README is what recruiters open).
+4. ✅ Final README: one-sentence pitch + GIF, results table (every number labelled sim or real),
    architecture diagram (Mermaid), how to run (under 5 lines), limitations, future work.
+   The full write-up moved to `docs/DETAILS.md`.
 
 **Definition of done:** a fresh clone runs the demo with one Docker command; CI is green; the README matches item 4.
 
