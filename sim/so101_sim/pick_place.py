@@ -146,10 +146,11 @@ def tcp_for_block_center(center: np.ndarray, yaw: float, width: float, clearance
 
 
 def pick_and_place(robot: SimRobot, block: BlockSpec, slot: str,
-                   T_block: np.ndarray | None = None) -> tuple[bool, str]:
+                   T_block: np.ndarray | None = None, T_slot: np.ndarray | None = None) -> tuple[bool, str]:
     """Run one pick-and-place. Returns (success, message).
 
     T_block: estimated block pose (from the camera). If None, the simulator's true pose is used.
+    T_slot: where the robot believes the slot is (e.g. taught). If None, the true slot pose.
     Success is always judged on the TRUE final block pose.
     """
     m, d = robot.model, robot.data
@@ -182,7 +183,8 @@ def pick_and_place(robot: SimRobot, block: BlockSpec, slot: str,
         return False, "cannot lift"
 
     # ---- place ----
-    T_slot = slot_pose(m, d, slot)
+    if T_slot is None:
+        T_slot = slot_pose(m, d, slot)
     slot_yaw = np.arctan2(T_slot[1, 0], T_slot[0, 0])
     yaw_place = grasp_yaw(slot_yaw, yaw)
     center = T_slot[:3, 3].copy()

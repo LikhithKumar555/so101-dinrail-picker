@@ -7,6 +7,11 @@ A Realism profile switches error sources on, one at a time or together:
                     amount (std in degrees, new for every episode) - like an imprecise homing
   handeye           the camera pose comes from the simulated hand-eye calibration (4.4) instead
                     of being known exactly
+  calibration       what the cell does about the joint errors (R.3), per episode = per homing:
+                    "none"   camera pose from 4.4, rail position from the CAD model
+                    "teach"  ordinary hand-eye calibration run WITH the mis-zeroed arm, rail taught
+                    "full"   hand-eye calibration that also estimates the pitch-joint errors
+                             (kinematic_calibration), errors compensated, rail taught
 
 Pairing: every profile sees the same episodes (block placements), the same joint-offset
 DIRECTIONS (the size scales with joint_offset_deg) and the same camera-noise random numbers. So
@@ -19,11 +24,13 @@ import numpy as np
 import yaml
 
 from so101_perception.camera_model import CameraModel
+from so101_perception.handeye import calibrate_eye_to_hand
+from so101_perception import kinematic_calibration as kc
 from so101_perception.pose_estimation import BlockPose, Camera, camera_from_mujoco
 from so101_sim.kinematics import ARM_JOINTS
 from so101_sim.pick_place import GRIPPER_PARKED, SimRobot, pick_and_place
 from so101_sim.scene import (BLOCKS, PARK_Q, SLOT_SITES, body_pose, load_scene, placement_error,
-                             ready_q, reset)
+                             ready_q, reset, scene_kinematics, slot_pose)
 
 W, H = 960, 720
 WIDTH_TOL_MM = 1.5          # measured width within this of a nominal width -> trust the geometry
@@ -35,11 +42,14 @@ class Realism:
     camera: CameraModel | None = None
     joint_offset_deg: float = 0.0
     handeye: bool = False
+    calibration: str = "none"
 
     def describe(self) -> str:
+        cal = {"none": "hand-eye calibrated camera pose" if self.handeye else "exact camera pose",
+               "teach": "hand-eye calibration with the real arm + rail taught",
+               "full": "hand-eye + joint-error calibration, errors compensated + rail taught"}[self.calibration]
         parts = [f"camera '{self.camera.name}'" if self.camera else "clean images",
-                 f"joint offsets {self.joint_offset_deg:g} deg" if self.joint_offset_deg else "exact joints",
-                 "hand-eye calibrated camera pose" if self.handeye else "exact camera pose"]
+                 f"joint offsets {self.joint_offset_deg:g} deg" if self.joint_offset_deg else "exact joints", cal]
         return ", ".join(parts)
 
 
@@ -55,25 +65,78 @@ def joint_offsets(seed: int, episode: int, std_deg: float) -> np.ndarray:
     return np.radians(std_deg) * z
 
 
+class CalibrationRig:
+    """The scene with the checkerboard on the gripper, the camera, and a fixed calibration program
+    (built once per process). Captured views are cached per (seed, episode, error size): the
+    'teach' and 'full' profiles evaluate the SAME images, like two ways of processing one
+    calibration recording."""
+
+    def __init__(self, n_views: int = 20, program_seed: int = 7):
+        from so101_perception.handeye_sim import build_handeye_model
+        self.model, _ = build_handeye_model()
+        self.data = mujoco.MjData(self.model)
+        self.renderer = mujoco.Renderer(self.model, height=H, width=W)
+        self.opt = mujoco.MjvOption()
+        self.opt.sitegroup[:] = 0
+        mujoco.mj_forward(self.model, self.data)
+        self.cam = camera_from_mujoco(self.model, self.data, "overhead", W, H)
+        self.kin = scene_kinematics()
+        self.program = kc.calibration_program(n_views, program_seed, self.model, self.data,
+                                              self.renderer, self.kin, self.opt)
+        self._views = {}
+
+    def views(self, seed: int, episode: int, offset: np.ndarray):
+        key = (seed, episode, tuple(np.round(offset, 12)))
+        if key not in self._views:
+            self._views[key] = kc.capture_views(self.program, self.model, self.data, self.renderer, self.opt,
+                                                offset, episode_rng(seed, episode, 3))
+        return self._views[key]
+
+    def run(self, mode: str, seed: int, episode: int, offset: np.ndarray):
+        """-> (camera pose X in the robot's believed frame, estimated joint errors)"""
+        qs, pts = self.views(seed, episode, offset)
+        if mode == "full":
+            cal = kc.calibrate(qs, pts, self.cam.K, self.cam.dist, self.kin)
+            return cal.T_base_cam, cal.joint_offset
+        A = [self.kin.link_frames(q)[-1] for q in qs]
+        he = calibrate_eye_to_hand(A, pts, kc.HANDEYE_BOARD, self.cam.K, self.cam.dist)
+        return he.T_base_cam, np.zeros(5)
+
+
+_RIG = None
+
+
+def calibration_rig() -> CalibrationRig:
+    global _RIG
+    if _RIG is None:
+        _RIG = CalibrationRig()
+    return _RIG
+
+
 def load_handeye_pose(path) -> np.ndarray:
     return np.array(yaml.safe_load(open(path).read())["T_base_cam"])
 
 
 class OraclePerception:
-    """Perfect perception (true block poses from the simulator) - isolates manipulation errors,
-    and lets the harness run without the trained detector."""
+    """A perfect detector: every block found, its image position exact. Without the trained
+    detector, it isolates the robot's own errors. Like a real camera it reports in the frame of the
+    camera pose the cell USES (self.camera): with a calibrated camera pose, a perfect image
+    measurement still lands where that pose puts it - the robot's believed frame."""
 
     def __init__(self):
         self.camera = None
-        self.model = self.data = None
+        self.model = self.data = self.true_camera = None
 
-    def bind(self, model, data):
-        self.model, self.data = model, data
+    def bind(self, model, data, true_camera=None):
+        self.model, self.data, self.true_camera = model, data, true_camera
 
     def __call__(self, image) -> list:
+        to_used = np.eye(4)
+        if self.camera is not None and self.true_camera is not None:
+            to_used = self.camera.T_base_cam @ np.linalg.inv(self.true_camera.T_base_cam)
         poses = []
         for cls, b in enumerate(BLOCKS):
-            T = body_pose(self.model, self.data, b.name)
+            T = to_used @ body_pose(self.model, self.data, b.name)
             yaw = (np.arctan2(T[1, 0], T[0, 0]) + np.pi / 2) % np.pi - np.pi / 2
             poses.append(BlockPose(cls, b.name, 1.0, T[:3, 3].copy(), yaw, False, 45.0, b.width * 1000))
         return poses
@@ -100,18 +163,27 @@ def run_episode(realism: Realism, episode: int, seed: int, perception, handeye_T
     opt = mujoco.MjvOption()
     opt.sitegroup[:] = 0                                # the camera does not see slot markers
     true_cam = camera_from_mujoco(model, data, "overhead", W, H)
-    cam = Camera(true_cam.K, true_cam.dist, handeye_T) if realism.handeye else true_cam
+    offset = joint_offsets(seed, episode, realism.joint_offset_deg)
+    residual, taught, estimated = offset, None, np.zeros(5)
+    if realism.calibration == "none":
+        cam = Camera(true_cam.K, true_cam.dist, handeye_T) if realism.handeye else true_cam
+    else:
+        X, estimated = calibration_rig().run(realism.calibration, seed, episode, offset)
+        cam = Camera(true_cam.K, true_cam.dist, X)
+        residual = offset - estimated                  # the controller subtracts the estimate
+        taught = kc.teach_rail(model, data, scene_kinematics(), list(SLOT_SITES), (SLOT_SITES[0], SLOT_SITES[-1]),
+                               slot_pose, residual, episode_rng(seed, episode, 4))
     perception.camera = cam
     if hasattr(perception, "bind"):
-        perception.bind(model, data)
-    offset = joint_offsets(seed, episode, realism.joint_offset_deg)
-    robot = SimRobot(model, data, joint_offset=offset)
+        perception.bind(model, data, true_cam)
+    robot = SimRobot(model, data, joint_offset=residual)
     robot.wait(0.5)
 
     rows = []
     for k, (block, slot) in enumerate(zip(BLOCKS, SLOT_SITES)):
         row = {"profile": realism.name, "episode": episode, "block": block.name,
-               "offset_norm_deg": round(float(np.degrees(np.linalg.norm(offset))), 3)}
+               "offset_norm_deg": round(float(np.degrees(np.linalg.norm(offset))), 3),
+               "residual_pitch_deg": round(float(np.degrees(np.linalg.norm(residual[1:4]))), 4)}
         robot.move_joints(PARK_Q, 1.5)                  # look: arm out of view
         robot.wait(0.3)
         renderer.update_scene(data, camera="overhead", scene_option=opt)
@@ -131,7 +203,8 @@ def run_episode(realism: Realism, episode: int, seed: int, perception, handeye_T
         row["perception_err_yaw_deg"] = round(float(abs(np.degrees((est.yaw - yaw_true + np.pi / 2) % np.pi - np.pi / 2))), 3)
         robot.move_gripper(GRIPPER_PARKED, 0.2)        # act
         robot.move_joints(ready_q(), 1.5)
-        ok, msg = pick_and_place(robot, block, slot, T_block=T_est)
+        ok, msg = pick_and_place(robot, block, slot, T_block=T_est,
+                                 T_slot=None if taught is None else taught[slot])
         robot.move_joints(ready_q(), 1.0)
         e = placement_error(model, data, block.name, slot)
         moved = np.linalg.norm(body_pose(model, data, block.name)[:2, 3] - T_true[:2, 3])

@@ -1,0 +1,121 @@
+profile,episode,block,offset_norm_deg,residual_pitch_deg,perception_err_xy_mm,perception_err_yaw_deg,success,stage,message,place_err_across_mm,place_err_along_mm,place_err_yaw_deg,perception_mode
+joints_2deg_teach,0,block_w5,3.088,2.5649,3.768,0.383,1,placed,placed,1.104,1.798,0.126,detector
+joints_2deg_teach,0,block_w8,3.088,2.5649,4.614,0.288,1,placed,placed,-0.149,-0.981,0.352,detector
+joints_2deg_teach,0,block_w12,3.088,2.5649,5.175,0.497,1,placed,placed,0.255,-2.923,0.286,detector
+joints_2deg_teach,1,block_w5,2.048,1.4322,1.425,0.222,0,place,block not within tolerance,1.606,27.573,0.672,detector
+joints_2deg_teach,1,block_w8,2.048,1.4322,1.178,0.084,0,place,block not within tolerance,1.673,-0.142,0.543,detector
+joints_2deg_teach,1,block_w12,2.048,1.4322,1.031,0.073,1,placed,placed,1.307,2.072,0.281,detector
+joints_2deg_teach,2,block_w5,3.565,3.0081,6.168,1.72,1,placed,placed,-0.22,-1.431,0.319,detector
+joints_2deg_teach,2,block_w8,3.565,3.0081,7.295,1.782,1,placed,placed,-0.376,0.997,0.309,detector
+joints_2deg_teach,2,block_w12,3.565,3.0081,8.45,1.538,1,placed,placed,-0.013,0.864,0.463,detector
+joints_2deg_teach,3,block_w5,4.547,1.4008,11.239,4.176,1,placed,placed,1.723,0.17,0.017,detector
+joints_2deg_teach,3,block_w8,4.547,1.4008,14.951,4.1,1,placed,placed,0.992,-0.535,0.024,detector
+joints_2deg_teach,3,block_w12,4.547,1.4008,17.984,3.955,1,placed,placed,0.594,-2.186,0.221,detector
+joints_2deg_teach,4,block_w5,5.111,1.1372,9.241,1.557,1,placed,placed,-0.149,-1.894,0.007,detector
+joints_2deg_teach,4,block_w8,5.111,1.1372,11.127,1.447,1,placed,placed,-0.288,-1.792,0.408,detector
+joints_2deg_teach,4,block_w12,5.111,1.1372,12.558,1.462,1,placed,placed,-0.775,-0.766,0.066,detector
+joints_2deg_teach,5,block_w5,2.111,1.1271,7.042,0.068,1,placed,placed,1.683,1.28,1.021,detector
+joints_2deg_teach,5,block_w8,2.111,1.1271,7.167,0.086,1,placed,placed,1.704,0.155,0.263,detector
+joints_2deg_teach,5,block_w12,2.111,1.1271,7.313,0.161,1,placed,placed,2.515,0.713,0.016,detector
+joints_2deg_teach,6,block_w5,2.701,1.8812,6.509,2.148,1,placed,placed,0.446,2.063,0.271,detector
+joints_2deg_teach,6,block_w8,2.701,1.8812,6.024,2.314,1,placed,placed,1.562,1.541,0.251,detector
+joints_2deg_teach,6,block_w12,2.701,1.8812,6.555,2.684,1,placed,placed,2.133,2.674,0.393,detector
+joints_2deg_teach,7,block_w5,3.395,2.6317,16.804,0.694,1,placed,placed,0.623,-0.853,0.166,detector
+joints_2deg_teach,7,block_w8,3.395,2.6317,16.858,0.759,0,place,block not within tolerance,-67.174,222.739,6.111,detector
+joints_2deg_teach,7,block_w12,3.395,2.6317,16.947,1.281,0,grasp,block not within tolerance,-59.232,214.02,0.076,detector
+joints_2deg_teach,8,block_w5,5.637,4.7914,23.664,3.271,0,place,block not within tolerance,-4.439,1.215,0.698,detector
+joints_2deg_teach,8,block_w8,5.637,4.7914,24.129,4.333,0,place,block not within tolerance,-32.571,155.514,46.256,detector
+joints_2deg_teach,8,block_w12,5.637,4.7914,23.031,4.77,0,place,block not within tolerance,-6.142,-7.862,11.572,detector
+joints_2deg_teach,9,block_w5,5.871,4.2549,6.082,2.686,1,placed,placed,1.21,0.492,0.29,detector
+joints_2deg_teach,9,block_w8,5.871,4.2549,7.432,2.956,1,placed,placed,0.417,-0.758,0.466,detector
+joints_2deg_teach,9,block_w12,5.871,4.2549,9.308,3.003,1,placed,placed,0.327,-0.395,0.051,detector
+joints_2deg_teach,10,block_w5,3.349,2.3848,11.196,2.077,0,place,block not within tolerance,1.637,-27.695,0.099,detector
+joints_2deg_teach,10,block_w8,3.349,2.3848,10.052,2.296,1,placed,placed,-0.271,-2.12,0.543,detector
+joints_2deg_teach,10,block_w12,3.349,2.3848,8.668,2.774,1,placed,placed,-2.607,-2.52,0.038,detector
+joints_2deg_teach,11,block_w5,4.527,3.1507,13.254,2.766,0,place,block not within tolerance,5.188,0.494,0.105,detector
+joints_2deg_teach,11,block_w8,4.527,3.1507,15.074,2.723,0,place,block not within tolerance,5.251,1.215,0.249,detector
+joints_2deg_teach,11,block_w12,4.527,3.1507,18.684,2.57,0,place,block not within tolerance,4.004,-1.265,0.306,detector
+joints_2deg_teach,12,block_w5,5.313,4.9965,5.815,2.313,1,placed,placed,-1.012,2.961,0.541,detector
+joints_2deg_teach,12,block_w8,5.313,4.9965,4.56,2.144,1,placed,placed,-0.541,-0.499,0.315,detector
+joints_2deg_teach,12,block_w12,5.313,4.9965,3.628,2.391,1,placed,placed,-0.945,-0.026,0.536,detector
+joints_2deg_teach,13,block_w5,3.527,3.0051,3.829,1.318,1,placed,placed,0.656,-1.462,0.645,detector
+joints_2deg_teach,13,block_w8,3.527,3.0051,4.454,1.129,1,placed,placed,0.439,0.748,0.277,detector
+joints_2deg_teach,13,block_w12,3.527,3.0051,5.595,1.332,1,placed,placed,0.741,-0.49,0.866,detector
+joints_2deg_teach,14,block_w5,2.914,1.0614,2.489,0.968,1,placed,placed,-0.357,-1.552,0.374,detector
+joints_2deg_teach,14,block_w8,2.914,1.0614,3.057,0.967,1,placed,placed,0.483,-0.218,1.108,detector
+joints_2deg_teach,14,block_w12,2.914,1.0614,3.665,0.829,1,placed,placed,0.985,-1.76,0.107,detector
+joints_2deg_teach,15,block_w5,3.049,2.4375,8.614,0.534,1,placed,placed,0.623,0.217,0.276,detector
+joints_2deg_teach,15,block_w8,3.049,2.4375,8.983,0.297,1,placed,placed,-1.372,-0.998,0.284,detector
+joints_2deg_teach,15,block_w12,3.049,2.4375,9.537,0.02,1,placed,placed,-1.171,0.385,0.108,detector
+joints_2deg_teach,16,block_w5,2.901,2.3878,9.769,3.931,0,place,block not within tolerance,1.017,-26.463,0.09,detector
+joints_2deg_teach,16,block_w8,2.901,2.3878,6.836,4.361,0,grasp,block not within tolerance,-57.657,190.273,4.121,detector
+joints_2deg_teach,16,block_w12,2.901,2.3878,5.016,4.679,0,grasp,block not within tolerance,-48.677,217.672,1.866,detector
+joints_2deg_teach,17,block_w5,2.827,0.7344,2.847,0.953,1,placed,placed,0.686,-0.641,0.332,detector
+joints_2deg_teach,17,block_w8,2.827,0.7344,2.637,0.945,1,placed,placed,0.795,0.192,0.669,detector
+joints_2deg_teach,17,block_w12,2.827,0.7344,2.914,0.913,1,placed,placed,1.017,1.546,0.47,detector
+joints_2deg_teach,18,block_w5,4.134,3.3911,7.839,0.806,1,placed,placed,-1.448,-1.291,0.36,detector
+joints_2deg_teach,18,block_w8,4.134,3.3911,9.141,0.691,0,place,block not within tolerance,2.549,-1.009,2.477,detector
+joints_2deg_teach,18,block_w12,4.134,3.3911,10.51,0.371,1,placed,placed,2.151,3.007,0.362,detector
+joints_2deg_teach,19,block_w5,7.058,5.0867,13.42,1.938,1,placed,placed,-1.274,2.68,0.363,detector
+joints_2deg_teach,19,block_w8,7.058,5.0867,15.548,2.013,1,placed,placed,-2.082,-1.118,0.164,detector
+joints_2deg_teach,19,block_w12,7.058,5.0867,17.31,2.37,1,placed,placed,-2.64,-1.755,0.194,detector
+joints_2deg_teach,20,block_w5,2.786,2.2326,7.314,1.846,1,placed,placed,2.551,-0.262,0.402,detector
+joints_2deg_teach,20,block_w8,2.786,2.2326,5.916,2.067,1,placed,placed,2.679,1.166,0.822,detector
+joints_2deg_teach,20,block_w12,2.786,2.2326,4.42,2.422,1,placed,placed,2.859,0.226,0.128,detector
+joints_2deg_teach,21,block_w5,4.99,1.4953,16.412,3.817,1,placed,placed,1.101,-0.811,0.234,detector
+joints_2deg_teach,21,block_w8,4.99,1.4953,19.535,3.59,1,placed,placed,0.092,0.126,0.533,detector
+joints_2deg_teach,21,block_w12,4.99,1.4953,23.989,3.524,1,placed,placed,-1.014,-0.471,0.117,detector
+joints_2deg_teach,22,block_w5,4.652,4.645,15.826,1.133,0,place,block not within tolerance,-0.92,13.043,4.908,detector
+joints_2deg_teach,22,block_w8,4.652,4.645,15.901,1.471,0,place,block not within tolerance,-58.526,225.484,3.457,detector
+joints_2deg_teach,22,block_w12,4.652,4.645,15.316,2.176,0,grasp,block not within tolerance,-52.913,217.927,7.368,detector
+joints_2deg_teach,23,block_w5,4.697,3.0202,13.699,4.451,0,place,block not within tolerance,-67.093,216.635,9.047,detector
+joints_2deg_teach,23,block_w8,4.697,3.0202,10.775,4.662,0,grasp,block not within tolerance,-54.428,200.069,6.627,detector
+joints_2deg_teach,23,block_w12,4.697,3.0202,8.069,4.985,0,grasp,block not within tolerance,-65.146,210.142,0.691,detector
+joints_2deg_teach,24,block_w5,4.444,4.1449,18.471,0.403,0,place,block not within tolerance,12.066,29.619,1.63,detector
+joints_2deg_teach,24,block_w8,4.444,4.1449,19.19,0.053,0,place,block not within tolerance,17.148,30.23,3.537,detector
+joints_2deg_teach,24,block_w12,4.444,4.1449,19.878,0.234,0,place,block not within tolerance,12.119,-4.584,2.291,detector
+joints_2deg_teach,25,block_w5,5.389,4.3182,13.905,5.614,1,placed,placed,0.779,0.71,0.264,detector
+joints_2deg_teach,25,block_w8,5.389,4.3182,10.003,5.994,0,grasp,block not within tolerance,-63.563,189.253,0.948,detector
+joints_2deg_teach,25,block_w12,5.389,4.3182,9.369,6.836,0,grasp,block not within tolerance,-54.624,205.432,0.274,detector
+joints_2deg_teach,26,block_w5,4.292,3.6663,6.677,1.829,1,placed,placed,0.616,1.904,0.216,detector
+joints_2deg_teach,26,block_w8,4.292,3.6663,8.308,1.711,1,placed,placed,0.376,-0.97,0.188,detector
+joints_2deg_teach,26,block_w12,4.292,3.6663,10.104,1.603,1,placed,placed,0.706,-2.873,0.325,detector
+joints_2deg_teach,27,block_w5,4.034,3.6003,17.86,3.025,0,grasp,block not within tolerance,-65.325,178.221,1.897,detector
+joints_2deg_teach,27,block_w8,4.034,3.6003,14.969,3.714,0,place,block not within tolerance,-70.176,220.885,8.237,detector
+joints_2deg_teach,27,block_w12,4.034,3.6003,13.23,3.745,0,grasp,block not within tolerance,-59.783,210.828,8.027,detector
+joints_2deg_teach,28,block_w5,3.12,2.1326,11.8,0.924,1,placed,placed,2.031,0.303,0.012,detector
+joints_2deg_teach,28,block_w8,3.12,2.1326,12.839,1.068,1,placed,placed,2.647,0.342,0.02,detector
+joints_2deg_teach,28,block_w12,3.12,2.1326,14.014,0.978,1,placed,placed,2.326,0.248,0.057,detector
+joints_2deg_teach,29,block_w5,5.469,4.8049,29.833,2.273,0,place,block not within tolerance,-57.949,156.474,9.352,detector
+joints_2deg_teach,29,block_w8,5.469,4.8049,28.768,3.278,0,grasp,block not within tolerance,-66.321,197.359,0.17,detector
+joints_2deg_teach,29,block_w12,5.469,4.8049,26.958,3.904,0,place,block not within tolerance,-62.547,243.492,10.773,detector
+joints_2deg_teach,30,block_w5,2.62,1.8845,9.305,3.219,1,placed,placed,2.208,-0.998,0.273,detector
+joints_2deg_teach,30,block_w8,2.62,1.8845,7.159,3.746,1,placed,placed,0.838,-1.552,0.439,detector
+joints_2deg_teach,30,block_w12,2.62,1.8845,6.098,3.759,1,placed,placed,-1.244,-2.003,0.235,detector
+joints_2deg_teach,31,block_w5,4.584,2.3971,7.171,1.008,1,placed,placed,0.929,-0.92,0.06,detector
+joints_2deg_teach,31,block_w8,4.584,2.3971,6.515,1.046,1,placed,placed,1.145,-0.421,0.228,detector
+joints_2deg_teach,31,block_w12,4.584,2.3971,5.536,1.27,1,placed,placed,1.436,-0.365,0.052,detector
+joints_2deg_teach,32,block_w5,2.936,2.0568,7.725,1.668,1,placed,placed,2.005,-0.78,0.301,detector
+joints_2deg_teach,32,block_w8,2.936,2.0568,9.127,1.229,1,placed,placed,0.103,-1.245,0.315,detector
+joints_2deg_teach,32,block_w12,2.936,2.0568,10.567,1.393,1,placed,placed,0.038,-3.297,0.124,detector
+joints_2deg_teach,33,block_w5,2.962,2.8284,16.506,1.618,1,placed,placed,0.659,-1.239,0.266,detector
+joints_2deg_teach,33,block_w8,2.962,2.8284,15.98,1.796,0,place,block not within tolerance,-58.956,223.801,8.072,detector
+joints_2deg_teach,33,block_w12,2.962,2.8284,14.586,2.734,0,grasp,block not within tolerance,-55.414,215.226,0.013,detector
+joints_2deg_teach,34,block_w5,2.854,2.7438,6.865,0.202,1,placed,placed,0.994,1.616,0.309,detector
+joints_2deg_teach,34,block_w8,2.854,2.7438,6.985,0.386,1,placed,placed,2.34,1.143,0.861,detector
+joints_2deg_teach,34,block_w12,2.854,2.7438,6.801,0.53,1,placed,placed,2.337,3.238,0.557,detector
+joints_2deg_teach,35,block_w5,5.195,4.6301,15.165,0.527,1,placed,placed,2.172,-0.828,0.617,detector
+joints_2deg_teach,35,block_w8,5.195,4.6301,15.861,0.192,1,placed,placed,-1.247,-1.82,0.208,detector
+joints_2deg_teach,35,block_w12,5.195,4.6301,16.585,0.097,0,grasp,block not within tolerance,-50.645,213.938,5.38,detector
+joints_2deg_teach,36,block_w5,6.182,5.863,15.641,0.172,0,place,block not within tolerance,-4.175,2.106,0.604,detector
+joints_2deg_teach,36,block_w8,6.182,5.863,16.235,0.318,0,place,block not within tolerance,-5.026,-1.666,0.145,detector
+joints_2deg_teach,36,block_w12,6.182,5.863,17.276,1.149,0,place,block not within tolerance,-67.316,246.429,1.393,detector
+joints_2deg_teach,37,block_w5,3.504,2.7554,3.332,0.951,0,place,block not within tolerance,0.045,-26.796,0.144,detector
+joints_2deg_teach,37,block_w8,3.504,2.7554,4.184,0.49,1,placed,placed,0.324,-0.056,0.434,detector
+joints_2deg_teach,37,block_w12,3.504,2.7554,5.062,0.68,1,placed,placed,0.072,1.655,0.343,detector
+joints_2deg_teach,38,block_w5,5.294,3.9046,8.101,3.223,1,placed,placed,2.874,-1.13,0.213,detector
+joints_2deg_teach,38,block_w8,5.294,3.9046,8.68,3.776,1,placed,placed,0.79,-0.779,0.65,detector
+joints_2deg_teach,38,block_w12,5.294,3.9046,10.912,4.341,1,placed,placed,0.204,-4.453,0.068,detector
+joints_2deg_teach,39,block_w5,2.591,1.5306,6.151,1.656,1,placed,placed,1.221,-0.721,0.383,detector
+joints_2deg_teach,39,block_w8,2.591,1.5306,7.349,1.348,1,placed,placed,1.263,-0.507,0.157,detector
+joints_2deg_teach,39,block_w12,2.591,1.5306,8.326,1.139,1,placed,placed,1.449,-1.442,0.029,detector
