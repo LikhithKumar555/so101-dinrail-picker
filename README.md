@@ -1,5 +1,7 @@
 # SO-101 DIN-Rail Terminal Block Picker
 
+[![CI](https://github.com/LikhithKumar555/so101-dinrail-picker/actions/workflows/ci.yml/badge.svg)](https://github.com/LikhithKumar555/so101-dinrail-picker/actions/workflows/ci.yml)
+
 Vision-guided pick-and-place of DIN-rail terminal blocks in **three widths (5.2 / 8.2 / 12.2 mm)**
 with the low-cost **SO-101** arm (5 arm joints + gripper, Feetech STS3215 servos, LeRobot ecosystem).
 The project builds the **classic pipeline**: calibrated camera, learned block detector, my own

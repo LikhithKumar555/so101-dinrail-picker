@@ -1,8 +1,9 @@
 name: CI
 
-# Every push (any branch), every pull request, and by hand from the Actions tab.
+# Pushes to main, every pull request, and by hand from the Actions tab.
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 

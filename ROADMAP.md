@@ -153,7 +153,7 @@ Kept as the plan for later, ideally on a real arm.
 ## 6 — Release → v1.0
 
 Steps in this order:
-1. GitHub Actions CI green: colcon build, gtest, pytest, plus a short headless sim smoke
+1. ✅ GitHub Actions CI green: colcon build, gtest, pytest, plus a short headless sim smoke
    test if it fits in CI time; badge in the README.
 2. Dockerfile with a one-command demo (headless MuJoCo, `MUJOCO_GL=egl` or `osmesa`).
 3. 60–90 s video: the problem → the camera seeing the blocks → the arm picking 3–4 blocks
