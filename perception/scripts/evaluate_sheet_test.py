@@ -86,8 +86,10 @@ def images_synthetic(n: int, K, dist, size, imgsz: int, seed: int, model: Camera
         light = rng.uniform(0.75, 1.15) * (1 + 0.15 * (rng.uniform(-1, 1) * gx + rng.uniform(-1, 1) * gy))
         if model is None:
             img = np.clip(img * light[..., None] + rng.uniform(-10, 10), 0, 255).astype(np.uint8)
-        else:   # the light changes what reaches the camera; the camera model comes after it
-            img = model.apply(np.clip(img * light[..., None], 0, 255), rng)
+        else:   # the light changes what reaches the camera; the camera model comes after it.
+            # Own random generator per image: the views (pose, light) stay identical whichever
+            # model parts are on - an ablation then compares the SAME 30 views (paired)
+            img = model.apply(np.clip(img * light[..., None], 0, 255), np.random.default_rng([seed, k]))
         yield f"synthetic_{k:03d}", img
 
 
@@ -123,6 +125,9 @@ def main(a):
     if a.dry_run:
         model = CameraModel.load(ROOT / a.camera_model) if a.camera_model else None
         if model is not None:
+            if a.model_parts:      # "none" = the clean render (only the light varies)
+                model = model.restricted([] if a.model_parts == "none" else
+                                         [p for p in a.model_parts.split(",") if p])
             print(f"dry run with the measured camera model '{model.name}' ({a.camera_model})")
         source = images_synthetic(a.dry_run, K, dist, size, a.imgsz, a.seed, model)
         csv_path = ROOT / (a.csv or "experiments/sheet_test_dryrun.csv")
@@ -251,6 +256,9 @@ if __name__ == "__main__":
     p.add_argument("--camera-model", default=None, metavar="YAML",
                    help="dry run: use a measured camera model (measure_camera_model.py) instead of "
                         "the guessed noise and blur")
+    p.add_argument("--model-parts", default=None, metavar="PARTS",
+                   help="ablation: only these parts of --camera-model, comma separated from "
+                        "tone,blur,noise, or none (default: all)")
     p.add_argument("--weights", default="outputs/yolo/blocks_obb/weights/best.pt")
     p.add_argument("--imgsz", type=int, default=960)
     p.add_argument("--conf", type=float, default=0.5)

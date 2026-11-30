@@ -57,6 +57,25 @@ class CameraModel:
         a, k = np.broadcast_to(a, 3), np.broadcast_to(k, 3)
         return cls(noise_levels=LEVELS.copy(), noise_var=np.array([a[c] + k[c] * LEVELS for c in range(3)]), **kw)
 
+    PARTS = ("tone", "blur", "noise")
+
+    def restricted(self, parts) -> "CameraModel":
+        """The same camera with only some parts switched on (for ablation studies):
+        'tone' = tone curve, 'blur' = extra blur, 'noise' = noise level function + correlation."""
+        parts = set(parts)
+        unknown = parts - set(self.PARTS)
+        if unknown:
+            raise ValueError(f"unknown model parts {sorted(unknown)}, choose from {self.PARTS}")
+        m = CameraModel(f"{self.name}[{'+'.join(p for p in self.PARTS if p in parts) or 'none'}]")
+        if "tone" in parts:
+            m.tone_in, m.tone_out = self.tone_in, self.tone_out
+        if "blur" in parts:
+            m.blur_px = self.blur_px
+        if "noise" in parts:
+            m.noise_levels, m.noise_var = self.noise_levels, self.noise_var
+            m.noise_corr_x, m.noise_corr_y, m.noise_corr_rgb = self.noise_corr_x, self.noise_corr_y, self.noise_corr_rgb
+        return m
+
     def tone(self, img: np.ndarray) -> np.ndarray:
         img = np.asarray(img, np.float64)
         return np.stack([np.interp(img[..., c], self.tone_in[c], self.tone_out[c]) for c in range(3)], axis=-1)

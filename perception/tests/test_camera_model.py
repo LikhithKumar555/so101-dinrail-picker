@@ -144,6 +144,20 @@ def test_sheet_colours_do_not_determine_a_colour_matrix(sheet):
     assert colour_spread(view, flat_mask(view))[2] < 0.05
 
 
+def test_restricted_model_switches_parts_off():
+    full = webcam()
+    img = np.full((40, 40, 3), 100.0)
+    tone_only = full.restricted(["tone"])
+    assert np.array_equal(tone_only.apply(img, np.random.default_rng(0)),
+                          np.round(full.tone(img)).astype(np.uint8))          # no noise, no blur
+    noise_only = full.restricted(["noise"])
+    out = noise_only.apply(img, np.random.default_rng(0)).astype(float)
+    assert abs(out.mean() - 100) < 0.5 and out.std() > 1                     # tone off, noise on
+    assert full.restricted([]).apply(img, np.random.default_rng(0)).mean() == 100
+    with pytest.raises(ValueError):
+        full.restricted(["colour"])
+
+
 # ------------------------------------------------------------------------------------------ io
 def test_yaml_round_trip(tmp_path):
     m = webcam()
