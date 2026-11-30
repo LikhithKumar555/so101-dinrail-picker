@@ -1,6 +1,6 @@
 """Evaluate the block detector with the numbers that matter for GRASPING.
 
-  python perception/scripts/evaluate_detector.py --weights outputs/yolo/blocks_obb/weights/best.pt
+  python perception/scripts/evaluate_detector.py --weights models/blocks_obb.pt
 
 Besides the usual detection metrics, it reports for every ground-truth block:
   * detected? (matched by centre distance)    -> recall, false positives -> precision
@@ -96,7 +96,7 @@ def main(a):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--weights", default="outputs/yolo/blocks_obb/weights/best.pt")
+    p.add_argument("--weights", default="models/blocks_obb.pt")
     p.add_argument("--data", default="data/synthetic_blocks")
     p.add_argument("--split", default="test")
     p.add_argument("--imgsz", type=int, default=960)

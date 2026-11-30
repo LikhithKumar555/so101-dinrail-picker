@@ -407,14 +407,21 @@ perception/     so101_perception package: calibration, synthetic data, pose esti
   calibration/  camera and hand-eye calibration results (YAML)
   tests/        pytest: calibration, synthetic data, pose estimation, hand-eye, camera model,
                 gap study, kinematic calibration
+models/         the trained block detector (YOLO26n-OBB, 5.7 MB)
 ros2_ws/src/    ROS 2 packages (description, bringup, interfaces, safety, moveit_config, feetech_bus, so101_hardware)
 experiments/    trial logs (CSV), benchmark results (JSON), decision records and gap-study summaries (MD)
 media/          GIFs and images for this README
+Dockerfile, compose.yaml   headless demo image (MuJoCo + detector on the CPU)
 ROADMAP.md      plan and status of all phases
 ```
 
 ## Quick start
-Tested on Windows 11 + WSL2 (Ubuntu 24.04), Python 3.12, ROS 2 Jazzy, RTX 3050 Ti 4 GB.
+**Demo in Docker** (simulation, CPU only; the first run builds the 3 GB image, about 4 min on a laptop, then each run takes about 1 min):
+```bash
+docker compose run --rm demo     # -> demo_output/pick_place.gif + detections.png
+```
+
+**Full setup.** Tested on Windows 11 + WSL2 (Ubuntu 24.04), Python 3.12, ROS 2 Jazzy, RTX 3050 Ti 4 GB.
 ```bash
 # Python side (simulation, perception)
 uv venv --python 3.12 .venv && source .venv/bin/activate

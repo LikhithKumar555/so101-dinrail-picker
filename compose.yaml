@@ -1,0 +1,7 @@
+# One command from a fresh clone (builds the image the first time):
+#   docker compose run --rm demo
+services:
+  demo:
+    build: .
+    volumes:
+      - ./demo_output:/out

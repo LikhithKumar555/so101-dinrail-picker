@@ -89,7 +89,7 @@ def main(a):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--weights", default="outputs/yolo/blocks_obb/weights/best.pt")
+    p.add_argument("--weights", default="models/blocks_obb.pt")
     p.add_argument("--scenes", type=int, default=100)
     p.add_argument("--seed", type=int, default=100)
     p.add_argument("--imgsz", type=int, default=960)

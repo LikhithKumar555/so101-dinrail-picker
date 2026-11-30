@@ -259,7 +259,7 @@ if __name__ == "__main__":
     p.add_argument("--model-parts", default=None, metavar="PARTS",
                    help="ablation: only these parts of --camera-model, comma separated from "
                         "tone,blur,noise, or none (default: all)")
-    p.add_argument("--weights", default="outputs/yolo/blocks_obb/weights/best.pt")
+    p.add_argument("--weights", default="models/blocks_obb.pt")
     p.add_argument("--imgsz", type=int, default=960)
     p.add_argument("--conf", type=float, default=0.5)
     p.add_argument("--width-tol-mm", type=float, default=1.5)

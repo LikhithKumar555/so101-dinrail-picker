@@ -236,7 +236,7 @@ if __name__ == "__main__":
     p.add_argument("--episodes", type=int, default=40)
     p.add_argument("--seed", type=int, default=1000, help="episode seeds (4.5a used 0..19)")
     p.add_argument("--perception", choices=["detector", "oracle"], default="detector")
-    p.add_argument("--weights", default="outputs/yolo/blocks_obb/weights/best.pt")
+    p.add_argument("--weights", default="models/blocks_obb.pt")
     p.add_argument("--imgsz", type=int, default=960)
     p.add_argument("--camera-model", default="perception/calibration/laptop_webcam_model.yaml")
     p.add_argument("--handeye", default="perception/calibration/handeye_sim.yaml")

@@ -17,6 +17,8 @@ datasets/
 outputs/
 wandb/
 *.pt
+# ...except the trained detector (5.7 MB), needed by the demo
+!models/blocks_obb.pt
 *.pth
 *.ckpt
 *.safetensors
@@ -30,3 +32,7 @@ wandb/
 *.swp
 .DS_Store
 Thumbs.db
+
+# Demo output (docker compose run --rm demo)
+demo_output/*
+!demo_output/.gitkeep

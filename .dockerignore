@@ -1,0 +1,19 @@
+# Only sim/, perception/, models/ and the requirement files go into the image.
+.git
+.github
+.venv
+**/__pycache__
+*.egg-info
+data
+datasets
+outputs
+wandb
+ros2_ws
+experiments
+media
+docs
+learning
+hardware
+demo_output
+*.pt
+!models/blocks_obb.pt
