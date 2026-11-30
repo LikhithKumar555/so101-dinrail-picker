@@ -1,0 +1,121 @@
+profile,episode,block,offset_norm_deg,perception_err_xy_mm,perception_err_yaw_deg,success,stage,message,place_err_across_mm,place_err_along_mm,place_err_yaw_deg,perception_mode
+realistic_notone,0,block_w5,1.544,0.848,0.139,1,placed,placed,2.385,2.447,0.211,detector
+realistic_notone,0,block_w8,1.544,0.61,0.092,1,placed,placed,1.463,1.601,0.843,detector
+realistic_notone,0,block_w12,1.544,0.642,0.19,1,placed,placed,1.348,-0.177,0.614,detector
+realistic_notone,1,block_w5,1.024,0.83,0.082,1,placed,placed,1.481,0.153,0.97,detector
+realistic_notone,1,block_w8,1.024,0.737,0.192,1,placed,placed,1.352,0.38,1.315,detector
+realistic_notone,1,block_w12,1.024,0.701,0.016,1,placed,placed,1.456,1.501,1.079,detector
+realistic_notone,2,block_w5,1.782,0.591,0.054,0,place,block not within tolerance,3.443,1.988,0.661,detector
+realistic_notone,2,block_w8,1.782,0.671,0.116,0,place,block not within tolerance,3.776,2.686,0.872,detector
+realistic_notone,2,block_w12,1.782,0.586,0.158,0,place,block not within tolerance,3.765,2.65,1.213,detector
+realistic_notone,3,block_w5,2.273,0.749,0.041,0,place,block not within tolerance,7.825,6.924,1.78,detector
+realistic_notone,3,block_w8,2.273,0.702,0.11,0,place,block not within tolerance,7.848,7.667,1.891,detector
+realistic_notone,3,block_w12,2.273,0.603,0.24,0,place,block not within tolerance,7.126,6.606,2.149,detector
+realistic_notone,4,block_w5,2.556,0.751,0.078,0,place,block not within tolerance,4.389,5.079,2.979,detector
+realistic_notone,4,block_w8,2.556,0.707,0.206,0,place,block not within tolerance,3.657,4.96,3.678,detector
+realistic_notone,4,block_w12,2.556,0.498,0.196,0,place,block not within tolerance,2.976,5.485,2.603,detector
+realistic_notone,5,block_w5,1.055,0.776,0.093,1,placed,placed,0.761,-1.406,1.599,detector
+realistic_notone,5,block_w8,1.055,0.672,0.151,1,placed,placed,1.158,-2.347,2.028,detector
+realistic_notone,5,block_w12,1.055,0.544,0.149,1,placed,placed,1.55,-2.821,1.606,detector
+realistic_notone,6,block_w5,1.35,0.857,0.055,0,place,block not within tolerance,4.664,3.147,0.318,detector
+realistic_notone,6,block_w8,1.35,0.58,0.069,0,place,block not within tolerance,5.239,3.569,0.846,detector
+realistic_notone,6,block_w12,1.35,0.689,0.066,0,place,block not within tolerance,5.948,1.815,1.036,detector
+realistic_notone,7,block_w5,1.697,0.603,0.306,0,place,block not within tolerance,-0.027,-7.317,1.727,detector
+realistic_notone,7,block_w8,1.697,0.691,0.217,0,place,block not within tolerance,0.935,-5.689,2.831,detector
+realistic_notone,7,block_w12,1.697,0.504,0.274,1,placed,placed,1.961,-4.375,1.57,detector
+realistic_notone,8,block_w5,2.818,0.734,0.128,1,placed,placed,-2.677,2.689,0.502,detector
+realistic_notone,8,block_w8,2.818,0.675,0.127,0,grasp,block not within tolerance,-44.259,201.789,4.696,detector
+realistic_notone,8,block_w12,2.818,0.416,0.131,0,place,block not within tolerance,-8.75,-0.962,0.742,detector
+realistic_notone,9,block_w5,2.935,0.903,0.023,1,placed,placed,-2.89,-1.642,0.427,detector
+realistic_notone,9,block_w8,2.935,0.656,0.163,0,place,block not within tolerance,-3.42,-3.649,0.314,detector
+realistic_notone,9,block_w12,2.935,0.725,0.074,0,place,block not within tolerance,-4.229,-1.761,0.225,detector
+realistic_notone,10,block_w5,1.675,0.701,0.099,0,place,block not within tolerance,1.538,-26.899,0.467,detector
+realistic_notone,10,block_w8,1.675,0.71,0.245,1,placed,placed,-1.229,0.884,1.081,detector
+realistic_notone,10,block_w12,1.675,0.499,0.147,0,place,block not within tolerance,-4.573,0.846,0.274,detector
+realistic_notone,11,block_w5,2.263,0.796,0.067,0,place,block not within tolerance,-3.777,-7.414,1.951,detector
+realistic_notone,11,block_w8,2.263,0.621,0.267,0,place,block not within tolerance,-3.622,-5.765,2.041,detector
+realistic_notone,11,block_w12,2.263,0.527,0.219,0,place,block not within tolerance,-3.425,-7.397,2.142,detector
+realistic_notone,12,block_w5,2.657,0.794,0.088,1,placed,placed,-1.817,0.379,1.79,detector
+realistic_notone,12,block_w8,2.657,0.766,0.11,1,placed,placed,-1.759,-1.906,1.425,detector
+realistic_notone,12,block_w12,2.657,0.599,0.062,1,placed,placed,-2.187,-1.304,1.597,detector
+realistic_notone,13,block_w5,1.764,0.699,0.159,0,place,block not within tolerance,3.146,1.241,0.623,detector
+realistic_notone,13,block_w8,1.764,0.637,0.041,0,place,block not within tolerance,3.158,2.393,0.729,detector
+realistic_notone,13,block_w12,1.764,0.422,0.114,1,placed,placed,2.916,0.933,0.017,detector
+realistic_notone,14,block_w5,1.457,0.593,0.137,1,placed,placed,2.051,1.155,1.979,detector
+realistic_notone,14,block_w8,1.457,0.626,0.161,1,placed,placed,2.557,1.847,1.031,detector
+realistic_notone,14,block_w12,1.457,0.55,0.023,1,placed,placed,2.91,0.303,1.848,detector
+realistic_notone,15,block_w5,1.525,0.684,0.132,0,place,block not within tolerance,3.061,4.484,0.714,detector
+realistic_notone,15,block_w8,1.525,0.59,0.331,1,placed,placed,1.541,2.219,0.544,detector
+realistic_notone,15,block_w12,1.525,0.704,0.162,1,placed,placed,0.438,4.001,1.81,detector
+realistic_notone,16,block_w5,1.45,0.785,0.13,1,placed,placed,-1.292,-0.598,0.72,detector
+realistic_notone,16,block_w8,1.45,0.634,0.097,0,place,block not within tolerance,-3.279,-1.043,1.51,detector
+realistic_notone,16,block_w12,1.45,0.491,0.108,0,grasp,block not within tolerance,-48.847,217.53,2.212,detector
+realistic_notone,17,block_w5,1.414,0.688,0.066,1,placed,placed,2.398,0.968,1.596,detector
+realistic_notone,17,block_w8,1.414,0.537,0.002,1,placed,placed,2.667,1.789,1.186,detector
+realistic_notone,17,block_w12,1.414,0.578,0.3,0,place,block not within tolerance,3.166,2.97,1.331,detector
+realistic_notone,18,block_w5,2.067,0.726,0.295,0,place,block not within tolerance,0.15,-5.083,2.852,detector
+realistic_notone,18,block_w8,2.067,0.591,0.089,1,placed,placed,0.44,-3.902,2.013,detector
+realistic_notone,18,block_w12,2.067,0.609,0.045,1,placed,placed,0.55,-3.439,2.042,detector
+realistic_notone,19,block_w5,3.529,0.849,0.135,0,place,block not within tolerance,4.005,7.486,2.023,detector
+realistic_notone,19,block_w8,3.529,0.709,0.098,0,place,block not within tolerance,4.171,5.634,3.338,detector
+realistic_notone,19,block_w12,3.529,0.705,0.135,0,place,block not within tolerance,5.109,5.044,2.81,detector
+realistic_notone,20,block_w5,1.393,0.757,0.038,0,place,block not within tolerance,3.447,1.044,0.746,detector
+realistic_notone,20,block_w8,1.393,0.755,0.087,0,place,block not within tolerance,3.911,1.429,0.596,detector
+realistic_notone,20,block_w12,1.393,0.625,0.193,0,place,block not within tolerance,4.923,-0.08,1.14,detector
+realistic_notone,21,block_w5,2.495,0.781,0.085,0,place,block not within tolerance,7.847,11.348,1.907,detector
+realistic_notone,21,block_w8,2.495,0.665,0.15,0,place,block not within tolerance,7.499,10.668,2.622,detector
+realistic_notone,21,block_w12,2.495,0.713,0.482,0,place,block not within tolerance,7.17,9.408,0.415,detector
+realistic_notone,22,block_w5,2.326,0.689,0.114,0,place,block not within tolerance,2.139,-6.022,0.994,detector
+realistic_notone,22,block_w8,2.326,0.739,0.167,0,place,block not within tolerance,3.388,-3.557,1.149,detector
+realistic_notone,22,block_w12,2.326,0.518,0.556,0,grasp,block not within tolerance,-54.398,218.964,6.675,detector
+realistic_notone,23,block_w5,2.348,0.752,0.03,1,placed,placed,0.504,0.65,0.791,detector
+realistic_notone,23,block_w8,2.348,0.772,0.085,0,place,block not within tolerance,-5.564,-1.121,0.212,detector
+realistic_notone,23,block_w12,2.348,0.728,0.155,0,grasp,block not within tolerance,-64.727,210.682,1.743,detector
+realistic_notone,24,block_w5,2.222,0.899,0.076,1,placed,placed,-0.018,-4.726,1.229,detector
+realistic_notone,24,block_w8,2.222,0.664,0.173,1,placed,placed,0.442,-4.067,0.7,detector
+realistic_notone,24,block_w12,2.222,0.376,0.251,1,placed,placed,0.592,-4.518,1.755,detector
+realistic_notone,25,block_w5,2.695,0.789,0.017,0,place,block not within tolerance,-3.315,-1.38,0.137,detector
+realistic_notone,25,block_w8,2.695,0.695,0.105,0,grasp,block not within tolerance,-61.354,188.571,2.245,detector
+realistic_notone,25,block_w12,2.695,0.489,0.073,0,grasp,block not within tolerance,-54.595,206.414,0.41,detector
+realistic_notone,26,block_w5,2.146,0.822,0.014,0,place,block not within tolerance,4.59,5.472,1.421,detector
+realistic_notone,26,block_w8,2.146,0.736,0.071,0,place,block not within tolerance,4.401,3.755,0.762,detector
+realistic_notone,26,block_w12,2.146,0.581,0.089,0,place,block not within tolerance,3.74,2.75,1.717,detector
+realistic_notone,27,block_w5,2.017,0.671,0.02,0,place,block not within tolerance,3.727,-2.957,1.427,detector
+realistic_notone,27,block_w8,2.017,0.572,0.198,0,place,block not within tolerance,5.076,-1.347,1.357,detector
+realistic_notone,27,block_w12,2.017,0.515,0.025,0,grasp,block not within tolerance,-62.371,211.194,10.127,detector
+realistic_notone,28,block_w5,1.56,0.683,0.208,0,place,block not within tolerance,-1.947,-5.705,0.984,detector
+realistic_notone,28,block_w8,1.56,0.528,0.074,1,placed,placed,-1.379,-4.59,0.579,detector
+realistic_notone,28,block_w12,1.56,0.585,0.051,0,place,block not within tolerance,-0.802,-5.518,1.991,detector
+realistic_notone,29,block_w5,2.735,0.63,0.003,0,place,block not within tolerance,-60.248,207.532,6.817,detector
+realistic_notone,29,block_w8,2.735,0.546,0.045,0,grasp,block not within tolerance,-69.41,195.552,1.445,detector
+realistic_notone,29,block_w12,2.735,0.411,0.052,0,place,block not within tolerance,6.736,-0.606,0.69,detector
+realistic_notone,30,block_w5,1.31,0.779,0.086,1,placed,placed,-0.125,-0.095,1.669,detector
+realistic_notone,30,block_w8,1.31,0.676,0.172,1,placed,placed,-2.81,-1.409,0.992,detector
+realistic_notone,30,block_w12,1.31,0.691,0.112,0,place,block not within tolerance,-5.676,-0.827,1.166,detector
+realistic_notone,31,block_w5,2.292,0.705,0.037,1,placed,placed,1.489,-1.558,1.697,detector
+realistic_notone,31,block_w8,2.292,0.737,0.189,1,placed,placed,2.521,-1.181,1.432,detector
+realistic_notone,31,block_w12,2.292,0.714,0.078,0,place,block not within tolerance,3.522,-1.775,2.018,detector
+realistic_notone,32,block_w5,1.468,0.74,0.21,0,place,block not within tolerance,4.183,4.644,0.087,detector
+realistic_notone,32,block_w8,1.468,0.834,0.069,0,place,block not within tolerance,3.526,3.81,0.241,detector
+realistic_notone,32,block_w12,1.468,0.599,0.419,1,placed,placed,2.574,2.071,0.721,detector
+realistic_notone,33,block_w5,1.481,0.753,0.284,1,placed,placed,2.405,-4.523,0.671,detector
+realistic_notone,33,block_w8,1.481,0.671,0.189,0,place,block not within tolerance,3.418,-2.716,0.739,detector
+realistic_notone,33,block_w12,1.481,0.598,0.495,0,place,block not within tolerance,5.724,-1.316,0.459,detector
+realistic_notone,34,block_w5,1.427,0.791,0.133,1,placed,placed,0.951,-0.826,0.249,detector
+realistic_notone,34,block_w8,1.427,0.789,0.205,1,placed,placed,1.82,-0.672,0.106,detector
+realistic_notone,34,block_w12,1.427,0.684,0.131,1,placed,placed,2.5,-2.254,0.216,detector
+realistic_notone,35,block_w5,2.597,0.71,0.127,0,place,block not within tolerance,5.241,7.082,1.221,detector
+realistic_notone,35,block_w8,2.597,0.684,0.035,0,place,block not within tolerance,3.054,5.366,0.643,detector
+realistic_notone,35,block_w12,2.597,0.629,0.22,1,placed,placed,2.03,4.936,1.733,detector
+realistic_notone,36,block_w5,3.091,0.798,0.066,0,place,block not within tolerance,3.665,7.531,1.122,detector
+realistic_notone,36,block_w8,3.091,0.587,0.088,1,placed,placed,2.487,4.44,0.195,detector
+realistic_notone,36,block_w12,3.091,0.321,0.27,1,placed,placed,1.209,2.669,1.693,detector
+realistic_notone,37,block_w5,1.752,0.787,0.226,1,placed,placed,2.519,2.979,0.383,detector
+realistic_notone,37,block_w8,1.752,0.574,0.154,1,placed,placed,2.321,1.902,0.249,detector
+realistic_notone,37,block_w12,1.752,0.507,0.23,1,placed,placed,2.341,3.273,0.891,detector
+realistic_notone,38,block_w5,2.647,0.749,0.184,1,placed,placed,-2.805,-1.932,0.74,detector
+realistic_notone,38,block_w8,2.647,0.556,0.035,0,place,block not within tolerance,-4.489,-3.611,0.266,detector
+realistic_notone,38,block_w12,2.647,0.776,0.093,0,grasp,block not within tolerance,-52.256,222.676,5.399,detector
+realistic_notone,39,block_w5,1.295,0.77,0.122,1,placed,placed,-0.934,-3.684,0.453,detector
+realistic_notone,39,block_w8,1.295,0.732,0.079,1,placed,placed,-0.701,-3.487,0.693,detector
+realistic_notone,39,block_w12,1.295,0.587,0.067,1,placed,placed,-0.988,-4.259,0.358,detector

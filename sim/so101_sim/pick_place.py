@@ -46,6 +46,10 @@ class SimRobot:
     data: mujoco.MjData
     on_step: callable = None                      # optional hook (viewer sync, video recording)
     kin: object = field(default_factory=scene_kinematics)
+    # Joint calibration error [rad] per arm joint: the encoder zero is off by this much, so when
+    # the controller drives a joint to the commanded q, the joint really stands at q + offset.
+    # The planner never knows (it plans with q) - like a real arm after an imprecise homing.
+    joint_offset: np.ndarray = None
 
     def __post_init__(self):
         m = self.model
@@ -53,7 +57,11 @@ class SimRobot:
         self.act = [m.actuator(j).id for j in ARM_JOINTS]
         self.grip_act = m.actuator("gripper").id
         self.tcp_site = m.site(TCP_SITE).id
-        self.q_cmd = self.data.ctrl[self.act].copy()
+        if self.joint_offset is None:
+            self.joint_offset = np.zeros(len(self.act))
+        self.joint_offset = np.asarray(self.joint_offset, float)
+        # what the robot believes at start: its (mis-zeroed) encoders read true angle - offset
+        self.q_cmd = self.data.ctrl[self.act] - self.joint_offset
 
     # -- low level --
     def step(self, n: int = 1):
@@ -80,7 +88,7 @@ class SimRobot:
             x = s * (len(path) - 1)
             i = min(int(x), len(path) - 2)
             q = path[i] + (x - i) * (path[i + 1] - path[i])
-            self.data.ctrl[self.act] = q
+            self.data.ctrl[self.act] = q + self.joint_offset
             self.step()
         self.q_cmd = path[-1].copy()
 
