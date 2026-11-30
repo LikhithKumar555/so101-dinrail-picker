@@ -92,6 +92,23 @@ gripper. That brought it back to 100 % in simulation.
 
 More of these, with the numbers, are in [docs/DETAILS.md](docs/DETAILS.md#engineering-notes).
 
+## Related work
+
+- Robots mounting terminal blocks on DIN rails: Fraunhofer IPA and WAGO showed force-controlled
+  snap-on mounting with standard robots, and [Lämmle et al. (2026)](https://arxiv.org/abs/2602.14561)
+  learn the snap-fit in MuJoCo and transfer it to a UR10e. They focus on the joining force; I look at
+  the camera and calibration side on a low-cost arm and do not model the snap-fit.
+- Joint zero offsets: [Van Wyk et al. (NIST)](https://arxiv.org/abs/1908.07273) show that offsets of a
+  fraction of a degree dominate positioning error. Recent SO-101 papers mention per-arm offsets
+  ([VLA-REPLICA](https://arxiv.org/abs/2605.20774)) but do not measure their effect on placing; the
+  sweep in this repo does (simulation).
+- Camera models in simulation: [Elmquist et al.](https://arxiv.org/abs/2211.08599) found colour and
+  exposure matter more than noise. On my printed sheet both the tone curve and the noise mattered.
+- Emulated hardware: the same idea as the "digital twin prototype"
+  ([Barbie and Hasselbring, 2024](https://arxiv.org/abs/2408.13866)), here for the Feetech servo bus.
+
+More papers and how they relate: [docs/DETAILS.md](docs/DETAILS.md#related-work).
+
 ## Limitations
 
 - No real arm yet. Everything except the webcam calibration and the printed-sheet test is simulation.

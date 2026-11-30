@@ -339,6 +339,65 @@ shoulder first and only then moves to the pose, like a real robot unfolding.
 
 ---
 
+## Related work
+
+What other people have done on the same problems, and where this project stands.
+
+### Robotic assembly of control cabinets
+- Fraunhofer IPA and WAGO (2021): [force-controlled assembly of terminal blocks on DIN rails](https://www.ipa.fraunhofer.de/en/reference_projects/Force-controlled_assembly_rail_mounts_pitasc_WAGO.html)
+  with standard robots and the pitasc skill framework. WAGO now shows a
+  [cobot demonstrator](https://www.wago.com/global/control-cabinet-manufacturing/control-cabinet-manufacturing-robots)
+  that takes terminal blocks from a magazine and snaps them onto the rail.
+- Lämmle et al., [Simulation-based Learning of Electrical Cabinet Assembly Using Robot Skills](https://arxiv.org/abs/2602.14561)
+  (arXiv, 2026): reinforcement learning of the snap-fit in MuJoCo, with analytical and rigid-body
+  joining models, transferred to a real UR10e. This is the closest work. They solve the force-controlled
+  joining; I work on locating the blocks with a camera and on calibrating a cheap arm. My simulation
+  places the blocks on the rail and does not model the snap-fit forces.
+- [Semantic part segmentation of spatial features via geometric deep learning for automated control cabinet assembly](https://link.springer.com/article/10.1007/s10845-023-02267-1)
+  (Journal of Intelligent Manufacturing, 2024): component geometry from CAD files, including the size
+  and orientation of terminal blocks needed for automated wiring.
+
+### Kinematic and hand-eye calibration
+- Van Wyk, Falco and Cheok (NIST), [Efficiently Improving and Quantifying Robot Accuracy In Situ](https://arxiv.org/abs/1908.07273):
+  joint zero offsets of a fraction of a degree cause most of the positioning error, and calibrating them
+  improved the average accuracy about four times. My gap study shows the same effect in simulation.
+- Ulrich, Steger, Butsch and Liebe, [Vision-guided robot calibration using photogrammetric methods](https://doi.org/10.1016/j.isprsjprs.2024.09.037)
+  (ISPRS Journal of Photogrammetry and Remote Sensing, 2024): robot kinematics, hand-eye pose and camera
+  intrinsics in one optimisation. My R.3 is a much smaller version of this idea: zero offsets of the
+  three pitch joints plus the hand-eye pose, on a 5-joint arm.
+
+### The SO-101 in recent papers
+- Huang et al., [VLA-REPLICA](https://arxiv.org/abs/2605.20774) (arXiv, 2026): self-assembled SO-101
+  arms have different servo offsets, so they define a common zero pose for all arms.
+- Yu and Qiu, [Benchmarking Vision-Language-Action Models on SO-101](https://arxiv.org/abs/2606.08881)
+  (arXiv, 2026): list actuator noise, backlash, latency and imperfect calibration as error sources, but
+  do not measure them.
+- Kripner and Straka, [VLA Adaptation with Real and Simulated Data: A Case Study on Robotic Chess](https://arxiv.org/abs/2611.12676)
+  (arXiv, 2026): the real arm's joint zeros differ from the simulator's by a constant offset per joint.
+
+None of these measure how much a zero offset costs in a precise placing task. The sweep in R.3 gives
+that number for this cell, in simulation: 0.5° per joint 90 %, 1° 46.7 %, 2° 10.8 %.
+
+### Camera models and synthetic training data
+- Tobin et al., [Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World](https://arxiv.org/abs/1703.06907)
+  (IROS 2017): the idea behind the randomised training images of the detector.
+- Carlson et al., [Modeling Camera Effects to Improve Visual Learning from Synthetic Data](https://arxiv.org/abs/1803.07721)
+  (ECCV Workshops 2018): blur, exposure, noise and colour effects added to synthetic training images.
+- Elmquist, Serban and Negrut, [Camera simulation for robot simulation: how important are various camera model components?](https://arxiv.org/abs/2211.08599):
+  colour and exposure matter more than noise for their tasks. In my printed-sheet ablation (R.1c) the
+  tone curve and the noise both mattered (+21.4 and +18.1 points when left out); small, thin objects
+  and printed ink are a different case from their driving scenes.
+
+### Testing drivers against emulated hardware
+- Barbie and Hasselbring, [Toward Reproducibility of Digital Twin Research: Exemplified with the PiCar-X](https://arxiv.org/abs/2408.13866)
+  (2024): the "digital twin prototype", where emulators replace sensors and actuators so the same
+  software can be tested in CI.
+- [simport](https://github.com/karon-kali/simport) (2026): runs real ROS 2 drivers against simulated
+  devices that speak the real protocol (serial, CAN, network), with Dynamixel and other examples.
+  The Feetech emulator in this repo follows the same idea for the STS servo bus.
+
+---
+
 ## Repository layout
 ```
 sim/            MuJoCo models (SO-101 from MuJoCo Menagerie + DIN-rail scenes) and so101_sim package
