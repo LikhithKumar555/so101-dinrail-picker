@@ -1,0 +1,69 @@
+name: CI
+
+# Every push (any branch), every pull request, and by hand from the Actions tab.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  python:
+    name: Python tests (sim + perception, headless MuJoCo)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      MUJOCO_GL: egl            # software rendering with Mesa (llvmpipe): no GPU on the runner
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+
+      - name: Mesa EGL for headless rendering
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgl1-mesa-dri
+
+      - name: Install (CI requirements, no torch/ultralytics)
+        run: |
+          python -m pip install -r requirements-ci.txt
+          python -m pip install --no-deps -e .
+
+      # includes headless sim smoke tests: scripted pick-and-place and a camera-driven episode
+      - name: pytest
+        run: python -m pytest -q --durations=10
+
+  ros:
+    name: ROS 2 Jazzy (colcon build + gtest)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    container: ros:jazzy-ros-base
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      # only what building and testing needs; run-time packages (RViz, MoveIt) are not installed
+      - name: Build and test dependencies (rosdep)
+        run: |
+          apt-get update
+          rosdep update --rosdistro jazzy
+          rosdep install --from-paths ros2_ws/src --ignore-src -y --rosdistro jazzy \
+            -t buildtool -t build -t build_export -t test
+
+      - name: colcon build
+        working-directory: ros2_ws
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --event-handlers console_cohesion+
+
+      - name: colcon test (gtest)
+        working-directory: ros2_ws
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon test --packages-select feetech_bus so101_hardware so101_safety --event-handlers console_cohesion+
+          colcon test-result --verbose
